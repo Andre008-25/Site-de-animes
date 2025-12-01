@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DanDaDan • Contacto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <style>
+        /* pequenos ajustes locais iguais ao Chainsaw */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 18px;
+        }
+
+        @media (max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .info-list {
+            display: block;
+            gap: 12px;
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap topbar">
+            <div class="brand">
+                <h1>DanDaDan • Contacto</h1>
+            </div>
+            <nav>
+                <a href="dandadan-index.html">Início</a>
+                <a href="dandadan-personagens.html">Personagens</a>
+                <a href="dandadan-aliens.html">Aliens</a>
+                <a href="dandadan-relacoes.html">Relações</a>
+                <a href="dandadan-batalhas.html">Batalhas</a>
+                <a href="dandadan-locais.html">Locais</a>
+                <a href="dandadan-agenda.html">Agenda</a>
+                <a href="dandadan-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button" aria-label="Alternar tema">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <h2>Contacto</h2>
+            <p>Contacto da equipa e fansite (fictício). Utilize o formulário para enviar uma mensagem.</p>
+
+            <div class="grid">
+                <div>
+                    <form id="contactForm" aria-label="Formulário de contacto DanDaDan">
+                        <label for="d_nome">Nome<br>
+                            <input id="d_nome" name="nome" type="text" placeholder="Seu nome" required>
+                        </label>
+                        <label for="d_email">Email<br>
+                            <input id="d_email" name="email" type="email" placeholder="voce@exemplo.com" required>
+                        </label>
+                        <label for="d_mensagem">Mensagem<br>
+                            <textarea id="d_mensagem" name="mensagem" rows="5" placeholder="Escreva uma mensagem"
+                                required></textarea>
+                        </label>
+                        <div style="margin-top:10px">
+                            <button type="submit" class="btn primary">Enviar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <aside>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <strong>Email</strong><br>
+                            <a href="mailto:contact@fandom.example">contact@fandom.example</a>
+                        </div>
+                        <div class="info-item">
+                            <strong>Telefone</strong><br>
+                            +00 123 456 789 (fictício)
+                        </div>
+                        <div class="info-item">
+                            <strong>Redes sociais</strong><br>
+                            <a href="#">@dandadan_fans</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:16px;color:#6b7280">© 2024 DanDaDan Guides</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const f = document.getElementById('contactForm');
+            f.addEventListener('submit', e => {
+                e.preventDefault();
+                alert('Mensagem enviada! (fictício)');
+                f.reset();
+            });
+        });
+    </script>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

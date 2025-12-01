@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demon Slayer • Família & Ubuyashiki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --accent: #b91c1c;
+      --accent-2: #0f766e;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .12);
+      --radius: 18px
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --accent: #ef4444;
+      --accent-2: #14b8a6;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, #1b1f24, #111827 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .btn,
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 22px 0
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s, filter .25s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      flex: 0 0 160px;
+      transition: transform .35s ease, filter .25s ease;
+    }
+
+    .cnt {
+      padding: 14px;
+      flex: 1 1 auto
+    }
+
+    .card .cnt {
+      transition: transform .28s ease
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, .25))
+    }
+
+    .card:hover img {
+      transform: scale(1.08) rotate(1.5deg);
+      filter: brightness(1.03)
+    }
+
+    .card:hover .cnt {
+      transform: translateY(-6px)
+    }
+
+    /* modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 92%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .modal-inner {
+      position: relative;
+      padding-top: 6px;
+      text-align: center
+    }
+
+    .modal-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-2);
+      display: block;
+      margin: 0 auto 12px
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2)
+    }
+
+    .modal-role {
+      margin: 6px 0 12px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .modal-info {
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: left
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Família Kamado & Ubuyashiki</h1>
+      <nav>
+        <a href="index.html">Início</a><a href="hashiras.html">Hashiras</a><a href="demonios.html">Onis</a>
+        <a href="cacadores.html">Caçadores</a><a href="familia.html">Família & Ubuyashiki</a> <a href="batalhas.html">Batalhas</a><a
+          href="contactos.html">Contactos</a>
+          <a href="JujustuKaisen/jujutsu-index.html" target="_blank" rel="noopener noreferrer">Jujutsu Kaisen</a>
+        <a href="Dandandan\dandadan-index.html" target="_blank" rel="noopener noreferrer">DanDanDan</a>
+        <a href="Chainsawman/chainsaw-index.html" target="_blank" rel="noopener noreferrer">Chainsaw Man</a>
+        
+
+        <button id="themeToggle" class="btn" type="button">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2>Família Kamado</h2>
+    <div class="grid">
+      <div class="card media" data-info="<p>Pai de Tanjiro; sereno e sábio.</p>">
+        <img src="https://i.pinimg.com/736x/33/5d/c6/335dc6483a6a2cf1893c6e12a44597eb.jpg" alt="Kamado Tanjuro">
+        <div class="cnt">
+          <h3>Kamado Tanjuro</h3>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Mãe dedicada da família Kamado.</p>">
+        <img src="https://i.pinimg.com/736x/fe/ab/ad/feabad26f9baaa2a2921e3be19c0e8b8.jpg" alt="Kie Kamado">
+        <div class="cnt">
+          <h3>Kie Kamado</h3>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Irmã alegre de Tanjiro.</p>">
+        <img src="https://i.pinimg.com/736x/df/b4/b5/dfb4b55204817ff3b9c3111826423de3.jpg" alt="Hanako Kamado">
+        <div class="cnt">
+          <h3>Hanako Kamado</h3>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Irmão protetor de Tanjiro.</p>">
+        <img src="https://i.pinimg.com/736x/a3/9b/e0/a39be0f921cac96220d5936b4b65b8f6.jpg" alt="Takeo Kamado">
+        <div class="cnt">
+          <h3>Takeo Kamado</h3>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Irmão curioso e observador.</p>">
+        <img src="https://i.pinimg.com/1200x/8b/38/97/8b389789c006de4f109f691b9b7e5d45.jpg" alt="Shigeru Kamado">
+        <div class="cnt">
+          <h3>Shigeru Kamado</h3>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>O caçula da família.</p>">
+        <img src="https://i.pinimg.com/1200x/80/80/50/80805072d7aa4da3d45048f4a90fbc84.jpg" alt="Rokuta Kamado">
+        <div class="cnt">
+          <h3>Rokuta Kamado</h3>
+        </div>
+      </div>
+    </div>
+
+    <h2>Clã Ubuyashiki & Assistentes</h2>
+    <div class="grid">
+      <div class="card" data-info="<p>Líder do Esquadrão; calmo e gentil.</p>">
+        <img src="https://i.pinimg.com/736x/fc/ba/a2/fcbaa2407099a0c2013ff9c6192be20a.jpg" alt="Kagaya Ubuyashiki">
+        <div class="cnt">
+          <h3>Kagaya Ubuyashiki</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Esposa e conselheira de Kagaya.</p>">
+        <img src="https://i.pinimg.com/736x/f2/36/fa/f236fa994c74a0d27465477ba95d920e.jpg" alt="Amane Ubuyashiki">
+        <div class="cnt">
+          <h3>Amane Ubuyashiki</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Filho do clã Ubuyashiki.</p>">
+        <img src="https://i.pinimg.com/736x/a9/3b/4b/a93b4bfdaa71a04ea6b58f85c69f97a8.jpg" alt="Ushin Ubuyashiki">
+        <div class="cnt">
+          <h3>Ushin Ubuyashiki</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Filha do clã Ubuyashiki.</p>">
+        <img src="https://i.pinimg.com/736x/c8/e6/b4/c8e6b459f3df4b493e84477d492b2899.jpg" alt="Nichika Ubuyashiki">
+        <div class="cnt">
+          <h3>Nichika Ubuyashiki</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Filha; auxilia nas seleções.</p>">
+        <img src="https://i.pinimg.com/1200x/49/4f/27/494f2793f7d845c409f89d1ab80528a4.jpg" alt="Kanata Ubuyashiki">
+        <div class="cnt">
+          <h3>Kanata Ubuyashiki</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Filha do clã Ubuyashiki.</p>">
+        <img src="https://i.pinimg.com/1200x/b2/4e/a3/b24ea32fbc2a8051ddc6cebcd144a73b.jpg" alt="Kuina Ubuyashiki">
+        <div class="cnt">
+          <h3>Kuina Ubuyashiki</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Assistente da Mansão das Borboletas.</p>">
+        <img src="https://i.pinimg.com/736x/8a/45/85/8a4585f87ba0d6ad9a1d4a34e5afd605.jpg" alt="Sumi Nakahara">
+        <div class="cnt">
+          <h3>Sumi Nakahara</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Assistente da Mansão das Borboletas.</p>">
+        <img src="https://i.pinimg.com/736x/c9/0f/8c/c90f8c629b00a14edfce3839f703e9bf.jpg" alt="Naho Takada">
+        <div class="cnt">
+          <h3>Naho Takada</h3>
+        </div>
+      </div>
+      <div class="card" data-info="<p>Assistente da Mansão das Borboletas.</p>">
+        <img src="https://i.pinimg.com/736x/91/8d/b0/918db0e3d7e3d980f4788dd4561b426d.jpg" alt="Kiyo Terauchi">
+        <div class="cnt">
+          <h3>Kiyo Terauchi</h3>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- modal -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-inner">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <div id="modalRole" class="modal-role"></div>
+        <div id="modalInfo" class="modal-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Demon Slayer Guides • Feito com ❤️
+  </footer>
+  <script>
+    (function () {
+      const KEY = "ds-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const applyTheme = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(KEY, m); };
+      applyTheme(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => applyTheme(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      const overlay = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalRole = document.getElementById('modalRole');
+      const modalInfo = document.getElementById('modalInfo');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(card) {
+        const img = card.querySelector('img')?.src || '';
+        const title = card.querySelector('h3')?.textContent || '';
+        const role = card.querySelector('h3 + .role')?.textContent || card.querySelector('h3')?.nextElementSibling?.textContent || '';
+        modalImg.src = img; modalImg.alt = title;
+        modalTitle.textContent = title;
+        modalRole.textContent = role || ''; // fica vazio se não existir
+        modalInfo.innerHTML = card.dataset.info || '<p>Informação adicional sobre ' + title + '.</p>';
+        overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false'); modalClose.focus();
+      }
+      function closeModal() { overlay.classList.remove('active'); overlay.setAttribute('aria-hidden', 'true'); }
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (!card.hasAttribute('data-info')) card.dataset.info = '<p>Detalhes: membro da família.</p>';
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
+        card.setAttribute('tabindex', '0');
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
+    })();
+  </script>
+</body>
+
+</html>

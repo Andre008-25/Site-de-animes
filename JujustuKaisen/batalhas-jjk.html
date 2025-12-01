@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jujutsu Kaisen • Batalhas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --muted: #6b7280;
+      --accent: #b91c1c;
+      --accent-2: #0f766e;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .12);
+      --radius: 18px
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --accent-2: #14b8a6;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65
+    }
+
+    header {
+      background: linear-gradient(120deg, #1b1f24, #111827 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    nav a,
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .2s transform
+    }
+
+    nav a:hover {
+      transform: translateY(-2px)
+    }
+
+    #themeToggle {
+      cursor: pointer
+    }
+
+    h1 {
+      margin: 0 0 8px
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin: 22px 0;
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .card {
+      border-color: #1f2937
+    }
+
+    h2 {
+      color: var(--accent);
+      margin: 0 0 12px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px
+    }
+
+    .vcard {
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .25s transform, .25s box-shadow
+    }
+
+    [data-theme="dark"] .vcard {
+      border-color: #1f2937
+    }
+
+    .thumb {
+      position: relative
+    }
+
+    .thumb img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block
+    }
+
+    .play {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(0, 0, 0, .65);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .85rem
+    }
+
+    .vcard:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow)
+    }
+
+    .vinfo {
+      padding: 12px
+    }
+
+    .vtitle {
+      margin: 0 0 6px;
+      font-weight: 800
+    }
+
+    .vmeta {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000
+    }
+
+    .overlay.active {
+      display: flex
+    }
+
+    .modal {
+      width: min(92%, 960px);
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, .08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+      padding: 10px
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px
+    }
+
+    .modal-title {
+      font-weight: 800
+    }
+
+    .close {
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer
+    }
+
+    .player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Batalhas • Jujutsu Kaisen</h1>
+      <nav>
+        <a href="jujutsu-index.html">Início</a>
+        <a href="jujutsu-feiticeiros.html">Feiticeiros</a>
+        <a href="jujutsu-maldicoes.html">Maldições</a>
+        <a href="jujutsu-clas.html">Clãs</a>
+        <a href="batalhas-jjk.html">Batalhas</a>
+        <a href="jujutsu-agenda.html">Agenda</a>
+        <a href="jujutsu-localizacao.html">Localização</a>
+        <a href="jujutsu-contacto.html">Contacto</a>
+        <button id="themeToggle" class="btn" type="button">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Lutas marcantes</h2>
+      <div class="grid" id="grid">
+        <!-- USAR embed URLs como no Demon Slayer -->
+        <article class="vcard" data-src="https://www.youtube.com/embed/4Jt78n_A7jM?si=QqmhqbtLrtNIDqp3" data-title="Gojo vs Toji (Parte 2)"
+          role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver vídeo Gojo vs Toji">
+          <div class="thumb"><img loading="lazy" src="https://i.pinimg.com/1200x/f7/6b/95/f76b95888602cc46b54b30fa5f4e22d5.jpg" alt="Gojo vs Toji"><span
+              class="play">▶ Ver</span></div>
+          <div class="vinfo">
+            <h3 class="vtitle">Gojo vs Toji</h3>
+            <div class="vmeta">Inventário Oculto</div>
+          </div>
+        </article>
+
+        <article class="vcard" data-src="https://www.youtube.com/embed/xv5LiinTjWE?si=YJ0soFZh7l8f_-T4" data-title="Itadori & Todo vs Mahito"
+          role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver vídeo Itadori & Todo vs Mahito">
+          <div class="thumb"><img loading="lazy" src="https://i.pinimg.com/736x/35/92/5e/35925e383917ade6526e33e1b993996a.jpg" alt="Itadori & Todo vs Mahito"><span
+              class="play">▶ Ver</span></div>
+          <div class="vinfo">
+            <h3 class="vtitle">Itadori & Todo vs Mahito</h3>
+            <div class="vmeta">Incidente de Shibuya</div>
+          </div>
+        </article>
+
+        <article class="vcard" data-src="https://www.youtube.com/embed/901o9QSXqAA?si=6XR2K5L8Fw4W1OQJ" data-title="Yuta vs Geto (JJK 0)"
+          role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver vídeo Yuta vs Geto">
+          <div class="thumb"><img loading="lazy" src="https://i.pinimg.com/736x/df/45/f0/df45f0393ffd9c55741ae2f7b7b4c271.jpg" alt="Yuta vs Geto"><span
+              class="play">▶ Ver</span></div>
+          <div class="vinfo">
+            <h3 class="vtitle">Yuta vs Geto</h3>
+            <div class="vmeta">Filme Jujutsu Kaisen 0</div>
+          </div>
+        </article>
+
+        <article class="vcard" data-src="https://www.youtube.com/embed/yuBCI0tJpFk?si=NPuwCAPLDufWDkyl" data-title="Sukuna vs Mahoraga"
+          role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver vídeo Sukuna vs Mahoraga">
+          <div class="thumb"><img loading="lazy" src="https://i.pinimg.com/1200x/e9/8c/61/e98c6199be4d1e4bdee240b7b4fb48b7.jpg" alt="Sukuna vs Mahoraga"><span
+              class="play">▶ Ver</span></div>
+          <div class="vinfo">
+            <h3 class="vtitle">Sukuna vs Mahoraga</h3>
+            <div class="vmeta">Domínio & Adaptação</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Player -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Reproduzindo…</div>
+        <button class="close" id="closeBtn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="player" id="playerWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Tema
+      const KEY = "site-theme", root = document.documentElement, btn = document.getElementById("themeToggle");
+      const apply = m => { root.setAttribute("data-theme", m); btn.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(KEY, m); };
+      apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      btn.onclick = () => apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      // Modal player
+      const overlay = document.getElementById('overlay');
+      const wrap = document.getElementById('playerWrap');
+      const title = document.getElementById('modalTitle');
+      const closeBtn = document.getElementById('closeBtn');
+
+      function open(src, t) {
+        title.textContent = t || 'Reproduzindo…';
+        overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false');
+        const url = src + (src.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        wrap.innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      function close() {
+        overlay.classList.remove('active'); overlay.setAttribute('aria-hidden', 'true');
+        wrap.innerHTML = '';
+      }
+      closeBtn.onclick = close;
+      overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) close(); });
+
+      document.getElementById('grid').addEventListener('click', e => {
+        const card = e.target.closest('.vcard'); if (!card) return;
+        open(card.dataset.src, card.dataset.title);
+      });
+    })();
+  </script>
+</body>
+
+</html>

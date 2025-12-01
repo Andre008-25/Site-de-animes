@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DanDaDan • Batalhas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --muted: #6b7280;
+      --accent: #7c3aed;
+      --accent-2: #0f766e;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .12);
+      --radius: 18px
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #a78bfa;
+      --accent-2: #14b8a6;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65
+    }
+
+    header {
+      background: linear-gradient(120deg, #312e81, #111827 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    nav a,
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .2s transform
+    }
+
+    nav a:hover {
+      transform: translateY(-2px)
+    }
+
+    #themeToggle {
+      cursor: pointer
+    }
+
+    h1 {
+      margin: 0 0 8px
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin: 22px 0;
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .card {
+      border-color: #1f2937
+    }
+
+    h2 {
+      color: var(--accent);
+      margin: 0 0 12px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px
+    }
+
+    .vcard {
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .25s transform, .25s box-shadow
+    }
+
+    [data-theme="dark"] .vcard {
+      border-color: #1f2937
+    }
+
+    .thumb {
+      position: relative
+    }
+
+    .thumb img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block
+    }
+
+    .play {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(0, 0, 0, .65);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .85rem
+    }
+
+    .vcard:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow)
+    }
+
+    .vinfo {
+      padding: 12px
+    }
+
+    .vtitle {
+      margin: 0 0 6px;
+      font-weight: 800
+    }
+
+    .vmeta {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000
+    }
+
+    .overlay.active {
+      display: flex
+    }
+
+    .modal {
+      width: min(92%, 960px);
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, .08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+      padding: 10px
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px
+    }
+
+    .modal-title {
+      font-weight: 800
+    }
+
+    .close {
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer
+    }
+
+    .player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Batalhas • DanDaDan</h1>
+      <nav>
+        <a href="dandadan-index.html">Início</a>
+        <a href="dandadan-personagens.html">Personagens</a>
+        <a href="dandadan-aliens.html">Aliens</a>
+        <a href="dandadan-relacoes.html">Relações</a>
+        <a href="dandadan-batalhas.html">Batalhas</a>
+        <a href="dandadan-locais.html">Locais</a>
+
+        <button id="themeToggle" class="btn" type="button">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Clássicos</h2>
+      <div class="grid" id="grid">
+
+        <article class="vcard"
+          data-src="https://www.youtube.com/embed/2RPYcli_GnA?si=5aI0i-LjR49ibmqR"
+          data-title="Okarun vs Turbo Granny">
+
+          <div class="thumb">
+            <img src="https://i.pinimg.com/736x/a0/78/a1/a078a17e716d5c0ba4e8367087e2324b.jpg" alt="Okarun vs Turbo Granny">
+            <span class="play">▶ Ver</span>
+          </div>
+
+          <div class="vinfo">
+            <h3 class="vtitle">Okarun vs Turbo Granny</h3>
+            <div class="vmeta">Estrada Rural</div>
+          </div>
+        </article>
+
+
+        <article class="vcard"
+          data-src="https://www.youtube.com/embed/6vhnZwCKkWk?si=RVR3dA5a1CPDXttG"
+          data-title="Aira & Momo vs Kaiju Temporal">
+
+          <div class="thumb">
+            <img src="https://i.pinimg.com/1200x/46/15/4e/46154eaf7d12c952a0311d81b83008a2.jpg" alt="Kaiju Temporal">
+            <span class="play">▶ Ver</span>
+          </div>
+
+          <div class="vinfo">
+            <h3 class="vtitle">Aira & Momo vs Kaiju Temporal</h3>
+            <div class="vmeta">Distrito Central</div>
+          </div>
+        </article>
+
+        <article class="vcard"
+          data-src="https://www.youtube.com/embed/yGxbcYpbUek?si=Wl9JcraODvfx7kZ4"
+          data-title="Okarun vs the Evil Eye">
+
+          <div class="thumb">
+            <img src="https://i.pinimg.com/736x/f5/c5/ef/f5c5efd4fa52f2ac469ebbdb4a0062e5.jpg" alt="Okarun vs the Evil Eye">
+            <span class="play">▶ Ver</span>
+          </div>
+
+          <div class="vinfo">
+            <h3 class="vtitle">Okarun vs the Evil Eye</h3>
+            <div class="vmeta">Armazém Abandonado</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Player -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Reproduzindo…</div>
+        <button class="close" id="closeBtn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="player" id="playerWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Tema
+      const KEY = "site-theme", root = document.documentElement, btn = document.getElementById("themeToggle");
+      const apply = m => { root.setAttribute("data-theme", m); btn.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(KEY, m); };
+      apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      btn.onclick = () => apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      // Modal player
+      const overlay = document.getElementById('overlay');
+      const wrap = document.getElementById('playerWrap');
+      const title = document.getElementById('modalTitle');
+      const closeBtn = document.getElementById('closeBtn');
+
+      function open(src, t) {
+        title.textContent = t || 'Reproduzindo…';
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        const url = src + (src.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        wrap.innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      }
+
+      function close() {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        wrap.innerHTML = '';
+      }
+
+      closeBtn.onclick = close;
+      overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) close(); });
+
+      document.getElementById('grid').addEventListener('click', e => {
+        const card = e.target.closest('.vcard');
+        if (!card) return;
+        open(card.dataset.src, card.dataset.title);
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

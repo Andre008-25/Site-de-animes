@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demon Slayer • Demônios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --accent: #b91c1c;
+      --accent-2: #0f766e;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .12);
+      --radius: 18px
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --accent: #ef4444;
+      --accent-2: #14b8a6;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, #1b1f24, #111827 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .btn,
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 22px 0
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s, filter .25s
+    }
+
+    [data-theme="dark"] .card {
+      border-color: #1f2937
+    }
+
+    .card {
+      cursor: pointer
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease, filter .25s ease
+    }
+
+    .card .cnt {
+      transition: transform .28s ease
+    }
+
+    .card:hover img {
+      transform: scale(1.08) rotate(1.5deg);
+      filter: brightness(1.03)
+    }
+
+    .card:hover .cnt {
+      transform: translateY(-6px)
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, .25))
+    }
+
+    .cnt {
+      padding: 14px 14px 16px
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: var(--accent)
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 92%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .modal-inner {
+      position: relative;
+      padding-top: 6px;
+      text-align: center
+    }
+
+    .modal-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-2);
+      display: block;
+      margin: 0 auto 12px
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2)
+    }
+
+    .modal-role {
+      margin: 6px 0 12px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .modal-info {
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: left
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Demônios</h1>
+      <nav>
+        <a href="index.html">Início</a><a href="hashiras.html">Hashiras</a><a href="demonios.html">Onis</a>
+        <a href="cacadores.html">Caçadores</a><a href="familia.html">Família & Ubuyashiki</a><a href="batalhas.html">Batalhas</a><a
+          href="contactos.html">Contactos</a>
+          <a href="JujustuKaisen/jujutsu-index.html" target="_blank" rel="noopener noreferrer">Jujutsu Kaisen</a>
+        <a href="Dandandan\dandadan-index.html" target="_blank" rel="noopener noreferrer">DanDanDan</a>
+        <a href="Chainsawman/chainsaw-index.html" target="_blank" rel="noopener noreferrer">Chainsaw Man</a>
+        
+
+        <button id="themeToggle" class="btn" type="button">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <div class="card media"
+        data-info="<p>Muzan Kibutsuji é o principal antagonista da série Demon Slayer. Ele é o primeiro de todos os demônios e o criador da Lua Inferior e Superior.</p>">
+        <img src="https://i.pinimg.com/736x/34/3d/57/343d57fa1d00344b9717b606cba6d12a.jpg" alt="Muzan Kibutsuji">
+        <div class="cnt">
+          <h3>Muzan Kibutsuji</h3>
+        </div>
+      </div>
+
+      <div class="card media"
+        data-info="<p>Kokushibo, anteriormente conhecido como Michikatsu Tsugikuni, é um dos principais antagonistas da série Demon Slayer. Ele é o Hashira da Lua Superior e o irmão gêmeo de Yoriichi Tsugikuni.</p>">
+        <img src="https://i.pinimg.com/736x/61/28/10/612810c2b295077013aa798035d46944.jpg" alt="Kokushibo">
+        <div class="cnt">
+          <h3>Kokushibo</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Douma é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Superior.</p>">
+        <img src="https://i.pinimg.com/736x/61/e6/69/61e669d94f2809665ca6d3febc57984d.jpg" alt="Douma">
+        <div class="cnt">
+          <h3>Douma</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Akaza é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Superior.</p>">
+        <img src="https://i.pinimg.com/736x/de/84/e2/de84e2e6d53872f93b01fe4395e1e5f2.jpg" alt="Akaza">
+        <div class="cnt">
+          <h3>Akaza</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Hantengu é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Superior.</p>">
+        <img src="https://i.pinimg.com/1200x/30/a9/a6/30a9a6698c2336f132b2c70e9dd22fac.jpg" alt="Hantengu">
+        <div class="cnt">
+          <h3>Hantengu</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Gyokko é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Superior.</p>">
+        <img src="https://i.pinimg.com/736x/9d/e0/f0/9de0f00261e5cfd6d04b8bf4d54459d7.jpg" alt="Gyokko">
+        <div class="cnt">
+          <h3>Gyokko</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Gyutaro e Daki são irmãos e antagonistas na série Demon Slayer. Eles são membros dos Doze Kizuki, servindo como Lua Superior.</p>">
+        <img src="https://i.pinimg.com/1200x/6e/bf/74/6ebf742ec73daffda22bb67a936aecb2.jpg" alt="Gyutaro & Daki">
+        <div class="cnt">
+          <h3>Gyutaro &amp; Daki</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Nakime é um dos principais antagonistas da série Demon Slayer. Ela é um dos Doze Kizuki, servindo como membro da Lua Superior.</p>">
+        <img src="https://i.pinimg.com/736x/4e/0d/1f/4e0d1fd4e4c3c9310ce7e3974512d53e.jpg" alt="Nakime">
+        <div class="cnt">
+          <h3>Nakime</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Kaigaku é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Superior.</p>">
+        <img src="https://i.pinimg.com/736x/35/7e/fe/357efebe7e95a8a16db5ee6d39c66d89.jpg" alt="Kaigaku">
+        <div class="cnt">
+          <h3>Kaigaku</h3>
+        </div>
+      </div>
+
+      <div class="card media"
+        data-info="<p>Yushiro é um personagem da série Demon Slayer. Ele é um dos poucos humanos que sobreviveram ao encontro com Muzan Kibutsuji.</p>">
+        <img src="https://i.pinimg.com/1200x/c4/58/b1/c458b1d3c671d8b7a4ec56db93a26aaf.jpg" alt="Yushiro">
+        <div class="cnt">
+          <h3>Yushiro</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Tamayo é uma personagem da série Demon Slayer. Ela é uma médica que foi transformada em demônio por Muzan Kibutsuji.</p>">
+        <img src="https://i.pinimg.com/1200x/dc/89/6b/dc896bd577dd4d7171ac44fd72ae5807.jpg" alt="Tamayo">
+        <div class="cnt">
+          <h3>Tamayo</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Rui é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/1200x/f4/c0/11/f4c0112bea3ea6e0b209838e8edebb55.jpg" alt="Rui (Lua Inferior)">
+        <div class="cnt">
+          <h3>Rui (Lua Inferior)</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Enmu é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/f5/50/ba/f550ba9677d26942aafafb88b46820d4.jpg" alt="Enmu (Lua Inferior)">
+        <div class="cnt">
+          <h3>Enmu (Lua Inferior)</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Susamaru é um dos principais antagonistas da série Demon Slayer. Ela é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/a6/42/f9/a642f92f6d0ee14024244fd1b5c40036.jpg" alt="Susamaru">
+        <div class="cnt">
+          <h3>Susamaru</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Yahaba é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/1200x/50/d1/5a/50d15a4ae04add1c12e575b38c89d664.jpg" alt="Yahaba">
+        <div class="cnt">
+          <h3>Yahaba</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Kyogai é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/98/7b/13/987b13a3f8bf8f7a67e7c9f214ab6614.jpg" alt="Kyogai (Tambor)">
+        <div class="cnt">
+          <h3>Kyogai (Tambor)</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Hand Demon é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/13/eb/a4/13eba42dbf2587777081a8e804c4009d.jpg" alt="Hand Demon">
+        <div class="cnt">
+          <h3>Hand Demon</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Mother Spider é um dos principais antagonistas da série Demon Slayer. Ela é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/fb/23/3e/fb233ed44d8b8132633a62250cf99928.jpg" alt="Mother Spider">
+        <div class="cnt">
+          <h3>Mother Spider</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Father Spider é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/74/43/0c/74430c3613a9c662f79b959a91d6c5e8.jpg " alt="Father Spider">
+        <div class="cnt">
+          <h3>Father Spider</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Son Spider é um dos principais antagonistas da série Demon Slayer. Ele é um dos Doze Kizuki, servindo como membro da Lua Inferior.</p>">
+        <img src="https://i.pinimg.com/736x/82/42/5f/82425f43332f57fe37791cbd9bb59870.jpg" alt="Son Spider">
+        <div class="cnt">
+          <h3>Son Spider</h3>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-inner">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <div id="modalRole" class="modal-role"></div>
+        <div id="modalInfo" class="modal-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Demon Slayer Guides • Feito com ❤️
+  </footer>
+  <script>
+    (function () {
+      const KEY = "ds-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const applyTheme = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(KEY, m); };
+      applyTheme(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => applyTheme(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      const overlay = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalRole = document.getElementById('modalRole');
+      const modalInfo = document.getElementById('modalInfo');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(card) {
+        const img = card.querySelector('img')?.src || '';
+        const title = card.querySelector('h3')?.textContent || '';
+        modalImg.src = img; modalImg.alt = title; modalTitle.textContent = title;
+        modalRole.textContent = card.querySelector('.cnt .role')?.textContent || '';
+        modalInfo.innerHTML = card.dataset.info || '<p>Demónio com características únicas.</p>';
+        overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false'); modalClose.focus();
+      }
+      function closeModal() { overlay.classList.remove('active'); overlay.setAttribute('aria-hidden', 'true'); }
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (!card.hasAttribute('data-info')) card.dataset.info = '<p>Detalhes: inimigo poderoso na narrativa.</p>';
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
+        card.setAttribute('tabindex', '0');
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
+    })();
+  </script>
+</body>
+
+</html>

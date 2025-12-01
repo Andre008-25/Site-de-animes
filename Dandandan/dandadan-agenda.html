@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demon Slayer • Calendário</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <style>
+        :root {
+            --accent: #7c3aed;
+            --accent-2: #06b6d4;
+            --bg: #fff;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--accent), #111827 70%);
+            color: #fff;
+        }
+
+        /* small calendar tweaks (keep slightly taller cells for this site) */
+        .cell {
+            min-height: 120px;
+        }
+
+        /* Remove duplicated overlay/modal styles; left global's ones in site CSS */
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <h1>DanDaDan • Guia</h1>
+            <nav>
+                <a href="dandadan-index.html">Início</a>
+                <a href="dandadan-personagens.html">Personagens</a>
+                <a href="dandadan-aliens.html">Aliens</a>
+                <a href="dandadan-relacoes.html">Relações</a>
+                <a href="dandadan-batalhas.html">Batalhas</a>
+                <a href="dandadan-locais.html">Locais</a>
+                <a href="dandadan-agenda.html">Agenda</a>
+                <a href="dandadan-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙 Dark</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <div class="cal-header">
+                <div class="cal-actions">
+                    <button id="prev" class="btn-small">◀ Anterior</button>
+                    <div class="cal-title" id="title"></div>
+                    <button id="next" class="btn-small">Seguinte ▶</button>
+                    <button id="today" class="btn-ghost">Hoje</button>
+                </div>
+                <div class="muted">Clique num dia para adicionar/ver eventos</div>
+            </div>
+
+            <div class="grid-names" id="names"></div>
+            <div class="grid-days" id="grid"></div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="overlay" id="overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <h3 id="mTitle">Eventos</h3>
+                <button id="close" class="btn-small">Fechar</button>
+            </div>
+            <div class="muted" id="mDate" style="margin-bottom:10px"></div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Hora</label>
+                    <input type="time" id="fTime" value="09:00">
+                </div>
+                <div class="field">
+                    <label>Categoria</label>
+                    <select id="fKind">
+                        <option>Treinos</option>
+                        <option>Missões</option>
+                        <option>Sistema</option>
+                        <option>Site</option>
+                        <option>Avisos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field" style="margin-top:8px">
+                <label>Título</label>
+                <input type="text" id="fTitle" placeholder="Título do evento">
+            </div>
+            <div class="field">
+                <label>Local (opcional)</label>
+                <input type="text" id="fLoc" placeholder="Local">
+            </div>
+            <div class="field">
+                <label>Notas (opcional)</label>
+                <textarea id="fNotes" rows="2" placeholder="Detalhes"></textarea>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+                <button id="add" class="btn-small">Adicionar evento</button>
+                <button id="clearDay" class="btn-small" title="Apagar todos deste dia">Apagar dia</button>
+            </div>
+
+            <h4 style="margin:14px 0 6px">Eventos deste dia</h4>
+            <div id="evList" class="evlist"></div>
+        </div>
+    </div>
+
+    <script>
+        /* Tema */
+        (function () {
+            const KEY = "ds-theme", root = document.documentElement, btn = document.getElementById("themeToggle");
+            const apply = m => { root.setAttribute("data-theme", m); btn.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(KEY, m); };
+            apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+            btn.onclick = () => apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        })();
+
+        /* Calendário */
+        (function () {
+            const names = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+            const MES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+            const title = document.getElementById('title');
+            const grid = document.getElementById('grid');
+            const namesEl = document.getElementById('names');
+            const prev = document.getElementById('prev');
+            const next = document.getElementById('next');
+            const todayBtn = document.getElementById('today');
+
+            namesEl.innerHTML = names.map(n => `<div class="dayname">${n}</div>`).join('');
+
+            let current = new Date();
+            current.setDate(1);
+
+            const STORAGE = 'cal-events-v1';
+            let events = load() || [];
+
+            function load() { try { return JSON.parse(localStorage.getItem(STORAGE) || ''); } catch (e) { return null; } }
+            function save() { localStorage.setItem(STORAGE, JSON.stringify(events)); }
+
+            function render() {
+                const y = current.getFullYear();
+                const m = current.getMonth();
+                title.textContent = `${MES[m]} ${y}`;
+
+                const first = new Date(y, m, 1);
+                const start = (first.getDay() + 6) % 7; // Monday-based
+                const daysInMonth = new Date(y, m + 1, 0).getDate();
+                const prevDays = new Date(y, m, 0).getDate();
+
+                const cells = [];
+                for (let i = start; i > 0; i--) {
+                    cells.push(cellObj(new Date(y, m - 1, prevDays - i + 1), true));
+                }
+                for (let d = 1; d <= daysInMonth; d++) {
+                    cells.push(cellObj(new Date(y, m, d), false));
+                }
+                while (cells.length % 7 !== 0) {
+                    const d = cells.length - (start + daysInMonth) + 1;
+                    cells.push(cellObj(new Date(y, m + 1, d), true));
+                }
+
+                grid.innerHTML = cells.map(c => cellHTML(c)).join('');
+                attachDayClicks();
+            }
+
+            function cellObj(date, other) {
+                const iso = toISO(date);
+                const dayEvents = events.filter(e => e.date === iso).sort((a, b) => a.time.localeCompare(b.time));
+                const isToday = sameDate(date, new Date());
+                return { date, iso, other, evs: dayEvents, today: isToday };
+            }
+
+            function cellHTML(c) {
+                const evs = c.evs.map(e => `<div class="ev" data-k="${esc(e.kind)}" title="${esc(e.time)} · ${esc(e.title)}${e.loc ? ' @ ' + esc(e.loc) : ''}">${esc(e.time)} · ${esc(e.title)}</div>`).join('');
+                return `<div class="cell ${c.other ? 'other' : ''}" data-iso="${c.iso}">
+      <div class="num">${c.date.getDate()}</div>
+      ${c.today ? '<span class="todayTag">Hoje</span>' : ''}
+      ${evs}
+    </div>`;
+            }
+
+            function attachDayClicks() {
+                document.querySelectorAll('.cell').forEach(el => {
+                    el.addEventListener('click', () => openModal(el.dataset.iso));
+                });
+            }
+
+            function sameDate(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+            function toISO(d) { const y = d.getFullYear(), m = (d.getMonth() + 1 + '').padStart(2, '0'), day = ('' + d.getDate()).padStart(2, '0'); return `${y}-${m}-${day}`; }
+            const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+            prev.onclick = () => { current.setMonth(current.getMonth() - 1); render(); };
+            next.onclick = () => { current.setMonth(current.getMonth() + 1); render(); };
+            todayBtn.onclick = () => { const d = new Date(); current = new Date(d.getFullYear(), d.getMonth(), 1); render(); };
+
+            /* Modal */
+            const overlay = document.getElementById('overlay');
+            const closeBtn = document.getElementById('close');
+            const mTitle = document.getElementById('mTitle');
+            const mDate = document.getElementById('mDate');
+            const evList = document.getElementById('evList');
+            const addBtn = document.getElementById('add');
+            const clearDay = document.getElementById('clearDay');
+            const fTime = document.getElementById('fTime');
+            const fKind = document.getElementById('fKind');
+            const fTitle = document.getElementById('fTitle');
+            const fLoc = document.getElementById('fLoc');
+            const fNotes = document.getElementById('fNotes');
+
+            let activeISO = null;
+
+            function openModal(iso) {
+                activeISO = iso;
+                overlay.classList.add('active');
+                overlay.setAttribute('aria-hidden', 'false');
+                const d = new Date(iso + 'T00:00:00');
+                mDate.textContent = `${d.getDate().toString().padStart(2, '0')} ${['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'][d.getMonth()]} ${d.getFullYear()}`;
+                fTime.value = '09:00';
+                fKind.value = 'Treinos';
+                fTitle.value = '';
+                fLoc.value = '';
+                fNotes.value = '';
+                renderDayList();
+            }
+
+            function closeModal() {
+                overlay.classList.remove('active');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            closeBtn.onclick = closeModal;
+            overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
+
+            function renderDayList() {
+                const dayEvents = events.filter(e => e.date === activeISO).sort((a, b) => a.time.localeCompare(b.time));
+                if (!dayEvents.length) { evList.innerHTML = '<div class="muted">Sem eventos para este dia.</div>'; return; }
+                evList.innerHTML = dayEvents.map((e, i) => `
+      <div class="evitem">
+        <div><strong>${esc(e.time)}</strong> · <span class="ev" data-k="${esc(e.kind)}" style="border:0;padding:0">${esc(e.kind)}</span> — ${esc(e.title)} ${e.loc ? ('<span class="muted"> @ ' + esc(e.loc) + '</span>') : ''}</div>
+        <button class="btn-small" data-del="${i}">Remover</button>
+      </div>
+    `).join('');
+                // handlers remover
+                evList.querySelectorAll('[data-del]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = parseInt(btn.dataset.del, 10);
+                        // procurar idx global real (no conjunto filtrado)
+                        const filtered = events.reduce((acc, ev, gi) => { if (ev.date === activeISO) acc.push({ ev, gi }); return acc; }, []);
+                        const gi = filtered[idx].gi;
+                        events.splice(gi, 1);
+                        save();
+                        renderDayList();
+                        render();
+                    });
+                });
+            }
+
+            addBtn.onclick = () => {
+                if (!activeISO || !fTime.value || !fTitle.value.trim()) return alert('Preenche hora e título.');
+                events.push({ date: activeISO, time: fTime.value, kind: fKind.value, title: fTitle.value.trim(), loc: fLoc.value.trim(), notes: fNotes.value.trim() });
+                save();
+                renderDayList();
+                render();
+                fTitle.focus();
+            };
+
+            clearDay.onclick = () => {
+                if (!activeISO) return;
+                if (confirm('Apagar todos os eventos deste dia?')) {
+                    events = events.filter(e => e.date !== activeISO);
+                    save();
+                    renderDayList();
+                    render();
+                }
+            };
+
+            // inicial
+            render();
+        })();
+    </script>
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

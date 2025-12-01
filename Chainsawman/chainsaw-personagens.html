@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chainsaw Man • Personagens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap topbar">
+            <div class="brand">
+                <h1>Personagens</h1>
+            </div>
+            <nav>
+                <a href="chainsaw-index.html">Início</a><a href="chainsaw-personagens.html">Personagens</a><a
+                    href="chainsaw-devils.html">Devils</a>
+                <a href="chainsaw-batalhas.html">Batalhas</a>
+                <a href="chainsaw-agenda.html">Agenda</a><a href="chainsaw-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="grid">
+
+            <div class="card media"
+                data-info="<p>Caçador de Devils com o coração do Chainsaw Devil. Sonha com uma vida simples.</p>">
+                <img src="https://i.pinimg.com/736x/7f/d4/01/7fd4018bca9b79fd25034dfe7f383054.jpg" alt="Denji">
+                <div class="cnt">
+                    <h3>Denji</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Líder misteriosa da Divisão Especial. Manipuladora, fria e aterrorizante.</p>">
+                <img src="https://i.pinimg.com/736x/ca/3c/f1/ca3cf18fe1065f538c2e38a49a67e75d.jpg" alt="Makima">
+                <div class="cnt">
+                    <h3>Makima</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Caçador disciplinado e trágico. Contratos com o Fox Devil, Curse Devil e Future Devil.</p>">
+                <img src="https://i.pinimg.com/736x/a6/f9/12/a6f9125b091d161bd939388f3a64e298.jpg" alt="Aki Hayakawa">
+                <div class="cnt">
+                    <h3>Aki Hayakawa</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Fiend impulsiva e hilariante. Reencarnação do Blood Devil. Ama sangue e gatos.</p>">
+                <img src="https://i.pinimg.com/736x/8b/89/07/8b8907a732e8da1ce4201166f118799d.jpg" alt="Power">
+                <div class="cnt">
+                    <h3>Power</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Veterana da Divisão 4. Parceira de Aki. Contrato com o Ghost Devil.</p>">
+                <img src="https://i.pinimg.com/736x/4d/f8/be/4df8be92efc4c82653e08db2979ff6ff.jpg" alt="Himeno">
+                <div class="cnt">
+                    <h3>Himeno</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Fiend altamente inteligente e apoiadora de Denji. Tem um corpo artificial.</p>">
+                <img src="https://i.pinimg.com/736x/90/10/64/9010641bb151bf80d04b1ff5a99dbc17.jpg" alt="Reze">
+                <div class="cnt">
+                    <h3>Reze</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Irmã de Himeno e colega da Divisão 4. Determinada a vingar quem perdeu.</p>">
+                <img src="https://i.pinimg.com/736x/d2/13/ae/d213aecb40ed385068a324bd1f786ee8.jpg" alt="Kobeni">
+                <div class="cnt">
+                    <h3>Kobeni</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Caçador durão e experiente. Um dos mais respeitados na Segurança Pública.</p>">
+                <img src="https://i.pinimg.com/736x/49/79/e2/4979e242e7c833e0857a363c613a13b5.jpg" alt="Kishibe">
+                <div class="cnt">
+                    <h3>Kishibe</h3>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+            <div class="modal-inner">
+                <img id="modalImg" class="modal-img" src="" alt="">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <div id="modalInfo" class="modal-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

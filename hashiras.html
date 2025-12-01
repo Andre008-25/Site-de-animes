@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demon Slayer • Hashiras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --accent: #b91c1c;
+      --accent-2: #0f766e;
+      --shadow: 0 4px 12px rgba(0, 0, 0, .1);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --accent: #ef4444;
+      --accent-2: #14b8a6;
+      --shadow: 0 4px 12px rgba(0, 0, 0, .3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b1f24, #111827);
+      color: #fff;
+      padding: 1.5rem 0;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.75rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    nav a,
+    .btn {
+      display: inline-block;
+      padding: 0.625rem 1rem;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    .btn:hover {
+      background: rgba(255, 255, 255, .18);
+      transform: translateY(-2px);
+    }
+
+    main {
+      padding: 2rem 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all .3s cubic-bezier(.34, 1.56, .64, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform .3s, filter .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .2);
+    }
+
+    .card:hover img {
+      transform: scale(1.1) rotate(1deg);
+      filter: brightness(1.05);
+    }
+
+    .cnt {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      color: var(--accent-2);
+    }
+
+    .role {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      animation: fadeIn .25s;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 500px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .modal-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-2);
+      margin: 0 auto 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .modal-role {
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0.5rem 0;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: 0;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+      }
+
+      .wrap {
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>⚔️ Hashiras</h1>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="hashiras.html">Hashiras</a>
+        <a href="demonios.html">Onis</a>
+        <a href="cacadores.html">Caçadores</a>
+        <a href="familia.html">Família</a>
+        <a href="batalhas.html">Batalhas</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="contactos.html">Contactos</a>
+        <a href="JujustuKaisen/jujutsu-index.html" target="_blank" rel="noopener noreferrer">Jujutsu Kaisen</a>
+        <a href="Dandandan\dandadan-index.html" target="_blank" rel="noopener noreferrer">DanDanDan</a>
+        <a href="Chainsawman/chainsaw-index.html" target="_blank" rel="noopener noreferrer">Chainsaw Man</a>
+ 
+
+        <button id="themeToggle" class="btn">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid" id="grid">
+      <!-- generated cards already exist, but we add media class to each item -->
+      <div class="card media" data-name="Giyu Tomioka" data-role="Água" data-img="..." data-info="...">
+        <img src="https://i.pinimg.com/736x/64/c1/d9/64c1d9a9820e3fe214be0a95e18749cb.jpg" alt="Giyu Tomioka" loading="lazy">
+        <div class="cnt">
+          <h3>Giyu Tomioka</h3><div class="role">Água</div>
+        </div>
+      </div>
+      <!-- ...existing script generates cards, we added media class to the HTML or ensure generation includes 'media' -->
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="overlay">
+    <div class="modal">
+      <button class="modal-close" id="close">✕</button>
+      <img id="modalImg" class="modal-img">
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <div id="modalRole" class="modal-role"></div>
+      <p id="modalInfo"></p>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Demon Slayer Guides • Feito com ❤️
+  </footer>
+  <script>
+    const hashiras = [
+      {
+        name: 'Giyu Tomioka',
+        role: 'Água',
+        img: 'https://i.pinimg.com/736x/64/c1/d9/64c1d9a9820e3fe214be0a95e18749cb.jpg',
+        info: 'Hashira do tipo Água. Mestre em técnicas de respiração da água.'
+      },
+      {
+        name: 'Shinobu Kocho',
+        role: 'Insetos',
+        img: 'https://i.pinimg.com/736x/72/29/c6/7229c60c8f6bbc70bfb7b2eb54800b50.jpg',
+        info: 'Especialista em venenos e insetos.'
+      },
+      {
+        name: 'Kyojuro Rengoku',
+        role: 'Chamas',
+        img: 'https://i.pinimg.com/736x/7e/a8/6a/7ea86ac4b11b6ad49c68e471eb551d27.jpg',
+        info: 'Hashira do tipo Chamas. Espírito de luta inabalável.'
+      },
+      {
+        name: 'Tengen Uzui',
+        role: 'Som',
+        img: 'https://i.pinimg.com/1200x/0b/60/2c/0b602cbbad1730c998b13955558b1cfd.jpg',
+        info: 'Mestre em técnicas de respiração do som.'
+      },
+      {
+        name: 'Mitsuri Kanroji',
+        role: 'Amor',
+        img: 'https://i.pinimg.com/1200x/86/7a/44/867a44ff93ba3d6de8a0b1678a6e7121.jpg',
+        info: 'Suas técnicas são baseadas na proteção.'
+      },
+      {
+        name: 'Muichiro Tokito',
+        role: 'Névoa',
+        img: 'https://i.pinimg.com/1200x/1a/46/1f/1a461f305ac1a8fd0b853044e25089dd.jpg',
+        info: 'Especialista em técnicas de ilusão.'
+      },
+      {
+        name: 'Sanemi Shinazugawa',
+        role: 'Vento',
+        img: 'https://i.pinimg.com/736x/54/49/7f/54497f3c2cfb1a3467f996f942c4f812.jpg',
+        info: 'Técnicas rápidas como o vento.'
+      },
+      {
+        name: 'Gyomei Himejima',
+        role: 'Pedra',
+        img: 'https://i.pinimg.com/736x/15/af/31/15af314232e613d494a5ca4beb702c84.jpg',
+        info: 'Força física extraordinária.'
+      },
+      {
+        name: 'Obanai Iguro',
+        role: 'Serpente',
+        img: 'https://i.pinimg.com/736x/63/06/a1/6306a13b005fa5f01610c7ef13711885.jpg',
+        info: 'Mestre em técnicas de estrangulamento.'
+      },
+    ];
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = hashiras.map(h => `
+      <div class="card media" data-name="${h.name}" data-role="${h.role}" data-img="${h.img}" data-info="${h.info}">
+        <img src="${h.img}" alt="${h.name}" loading="lazy">
+        <div class="cnt">
+          <div><h3>${h.name}</h3><div class="role">${h.role}</div></div>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalImg').src = card.dataset.img;
+        document.getElementById('modalTitle').textContent = card.dataset.name;
+        document.getElementById('modalRole').textContent = card.dataset.role;
+        document.getElementById('modalInfo').textContent = card.dataset.info;
+        document.getElementById('overlay').classList.add('active');
+      });
+    });
+
+    document.getElementById('close').addEventListener('click', () => {
+      document.getElementById('overlay').classList.remove('active');
+    });
+
+    document.getElementById('overlay').addEventListener('click', e => {
+      if (e.target.id === 'overlay') document.getElementById('overlay').classList.remove('active');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.getElementById('overlay').classList.remove('active');
+    });
+
+    (function () {
+      const KEY = "ds-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const apply = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(KEY, m); };
+      apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => apply(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    })();
+  </script>
+</body>
+
+</html>

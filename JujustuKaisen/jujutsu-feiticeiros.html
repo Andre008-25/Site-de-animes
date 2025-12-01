@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jujutsu Kaisen • Feiticeiros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    :root {
+      --accent: #1e3a8a;
+      --accent-2: #0284c7;
+      --bg: #f6f7f9;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --accent: #3b82f6;
+      --accent-2: #0ea5e9;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--accent), #0f172a 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    nav a,
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    #themeToggle {
+      cursor: pointer
+    }
+
+    h1 {
+      margin: 0 0 8px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 22px 0
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform .25s
+    }
+
+    [data-theme="dark"] .card {
+      border-color: #1f2937
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover
+    }
+
+    .cnt {
+      padding: 14px
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: var(--accent-2)
+    }
+
+    .role {
+      font-weight: 700;
+      color: var(--accent)
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02)
+    }
+
+    /* modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 92%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .modal-inner {
+      position: relative;
+      padding-top: 6px;
+      text-align: center
+    }
+
+    .modal-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-2);
+      display: block;
+      margin: 0 auto 12px
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2)
+    }
+
+    .modal-role {
+      margin: 6px 0 12px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .modal-info {
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: left
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Feiticeiros</h1>
+      <nav>
+        <a href="jujutsu-index.html">Início</a>
+        <a href="jujutsu-feiticeiros.html">Feiticeiros</a>
+        <a href="jujutsu-maldicoes.html">Maldições</a>
+        <a href="jujutsu-clas.html">Clãs</a>
+        <a href="batalhas-jjk.html">Batalhas</a>
+        <a href="jujutsu-agenda.html">Agenda</a>
+        <a href="jujutsu-localizacao.html">Localização</a>
+        <a href="jujutsu-contacto.html">Contacto</a>
+        <button id="themeToggle" class="btn" type="button">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- Tokyo Jujutsu High (alunos/mentores) -->
+      <div class="card media"
+        data-info="<p>Professor de grau especial. Técnica: <strong>Limitless</strong> + <em>Six Eyes</em>.</p>">
+        <img src="https://i.pinimg.com/1200x/4b/e6/7f/4be67f67f0fca883770e96112711ecbe.jpg" alt="Satoru Gojo">
+        <div class="cnt">
+          <h3>Satoru Gojo</h3>
+          <div class="role">Grau Especial</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Cirurgiã/curandeira. Especialista em <em>Reverse Cursed Technique</em>.</p>">
+        <img src="https://i.pinimg.com/736x/03/8e/5f/038e5fd4606f695795f92face5e2298a.jpg" alt="Shoko Ieiri">
+        <div class="cnt">
+          <h3>Shoko Ieiri</h3>
+          <div class="role">Médica</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Professora e supervisora. Técnica: <strong>Melody</strong> (suporte/ritual).</p>">
+        <img src="https://i.pinimg.com/1200x/f0/96/e4/f096e49ffb2e3190fec10fc5a475bf3b.jpg" alt="Utahime Iori">
+        <div class="cnt">
+          <h3>Utahime Iori</h3>
+          <div class="role">Instrutora</div>
+        </div>
+      </div>
+
+      <div class="card media" data-info="<p>Recipiente de Sukuna. Força física extraordinária.</p>">
+        <img src="https://i.pinimg.com/1200x/50/21/60/5021601d4956a9e836e45e1a64eeb037.jpg" alt="Yuji Itadori">
+        <div class="cnt">
+          <h3>Yuji Itadori</h3>
+          <div class="role">1º ano</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Shikigamis de <em>Dez Sombras</em>. Tático e versátil.</p>">
+        <img src="https://i.pinimg.com/1200x/93/3f/5d/933f5d8133a2412865df3c2735b30aa6.jpg" alt="Megumi Fushiguro">
+        <div class="cnt">
+          <h3>Megumi Fushiguro</h3>
+          <div class="role">1º ano</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Martelo/pregos amaldiçoados. Técnica: <strong>Resonance</strong>.</p>">
+        <img src="https://i.pinimg.com/736x/41/48/c7/4148c7e83d1a2c130f67d6c18dda8ba0.jpg" alt="Nobara Kugisaki">
+        <div class="cnt">
+          <h3>Nobara Kugisaki</h3>
+          <div class="role">1º ano</div>
+        </div>
+      </div>
+
+      <div class="card media" data-info="<p>Espadachim com restrição celestial. Física acima da média.</p>">
+        <img src="https://i.pinimg.com/736x/c8/29/17/c82917e5b70cad785726e4a9a229bfd7.jpg" alt="Maki Zenin">
+        <div class="cnt">
+          <h3>Maki Zenin</h3>
+          <div class="role">2º ano</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Conjurador vocal. <strong>Inumaki</strong> usa palavras amaldiçoadas.</p>">
+        <img src="https://i.pinimg.com/1200x/c3/35/6a/c3356aa72087a0e6cb549f5f748bae2a.jpg" alt="Toge Inumaki">
+        <div class="cnt">
+          <h3>Toge Inumaki</h3>
+          <div class="role">2º ano</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Shikigami único. Combate híbrido.</p>">
+        <img src="https://i.pinimg.com/1200x/9d/7d/5a/9d7d5a300d1c9fbd2853adc54f896527.jpg" alt="Panda">
+        <div class="cnt">
+          <h3>Panda</h3>
+          <div class="role">2º ano</div>
+        </div>
+      </div>
+
+      <div class="card media"
+        data-info="<p>Grau especial. Técnica: <strong>Copy</strong> + katana. Protagonista de <em>JJK0</em>.</p>">
+        <img src="https://i.pinimg.com/736x/65/f2/4a/65f24ade9f7a5dd274d1325ba7e7944e.jpg" alt="Yuta Okkotsu">
+        <div class="cnt">
+          <h3>Yuta Okkotsu</h3>
+          <div class="role">Grau Especial</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Terceiro ano. Técnica de domínio em apostas.</p>">
+        <img src="https://i.pinimg.com/736x/28/4d/b1/284db18c995fb2e235b2dcd50b383c27.jpg" alt="Kinji Hakari">
+        <div class="cnt">
+          <h3>Kinji Hakari</h3>
+          <div class="role">3º ano</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Suporte magnético e tático.</p>">
+        <img src="https://i.pinimg.com/736x/cf/58/98/cf5898ead471b89858ac98dc95a04769.jpg" alt="Kirara Hoshi">
+        <div class="cnt">
+          <h3>Kirara Hoshi</h3>
+          <div class="role">3º ano</div>
+        </div>
+      </div>
+
+      <!-- Professores e aliados -->
+      <div class="card media" data-info="<p>Ex-salarial, estratega. Técnica de rácio (7:3).</p>">
+        <img src="https://i.pinimg.com/736x/00/33/06/0033060a0bd254549d17b864f451a455.jpg" alt="Kento Nanami">
+        <div class="cnt">
+          <h3>Kento Nanami</h3>
+          <div class="role">1º Grau</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Combate corpo-a-corpo. Fã da idol <em>Takada-chan</em>.</p>">
+        <img src="https://i.pinimg.com/736x/0e/2e/fe/0e2efeb83b849a362425a5d8f0603aac.jpg" alt="Aoi Todo">
+        <div class="cnt">
+          <h3>Aoi Todo</h3>
+          <div class="role">1º Grau</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Encantamentos de corvos e alta autonomia.</p>">
+        <img src="https://i.pinimg.com/1200x/cc/c2/8c/ccc28c59fdff2c8dd242aded32a7b868.jpg" alt="Mei Mei">
+        <div class="cnt">
+          <h3>Mei Mei</h3>
+          <div class="role">1º Grau</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Talismãs e exorcismo padronizado.</p>">
+        <img src="https://i.pinimg.com/736x/c2/ce/dc/c2cedc5a6f4b99a6e608910a23596161.jpg" alt="Takuma Ino">
+        <div class="cnt">
+          <h3>Takuma Ino</h3>
+          <div class="role">1º Grau</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Ex-advogado. Técnica: <strong>Judgeman</strong>.</p>">
+        <img src="https://i.pinimg.com/736x/2d/44/68/2d44684a30c2903ed32b9a3711cc4a05.jpg" alt="Hiromi Higuruma">
+        <div class="cnt">
+          <h3>Hiromi Higuruma</h3>
+          <div class="role">1º Grau</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Esgrima rápida; professor-relâmpago.</p>">
+        <img src="https://i.pinimg.com/1200x/0d/7a/52/0d7a522fb0ba1138f5ecd5338a66fd2d.jpg" alt="Atsuya Kusakabe">
+        <div class="cnt">
+          <h3>Atsuya Kusakabe</h3>
+          <div class="role">1º Grau</div>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Conhecido como <strong>O Assassino dos Feiticeiros</strong>. Sem energia amaldiçoada, mas com força física sobre-humana e sentidos extremos.</p>">
+        <img src="https://i.pinimg.com/1200x/9d/e5/d2/9de5d2ab40011b354914c778341e3bff.jpg" alt="Toji Fushiguro">
+        <div class="cnt">
+          <h3>Toji Fushiguro</h3>
+          <div class="role">Assassino</div>
+        </div>
+      </div>
+
+
+      <!-- Kyoto Jujutsu High -->
+      <div class="card media" data-info="<p>Arqueiro do clã Kamo. Manipulação de sangue.</p>">
+        <img src="https://i.pinimg.com/736x/f6/4a/94/f64a940150f645d8832158102a69b1ae.jpg" alt="Noritoshi Kamo">
+        <div class="cnt">
+          <h3>Noritoshi Kamo</h3>
+          <div class="role">Kyoto</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Espadachim honesto; fã de Gojo.</p>">
+        <img src="https://i.pinimg.com/1200x/3b/3b/09/3b3b09f1879184493f75b83320a4b1d1.jpg" alt="Kasumi Miwa">
+        <div class="cnt">
+          <h3>Kasumi Miwa</h3>
+          <div class="role">Kyoto</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Controle aéreo e suporte (vassoura).</p>">
+        <img src="https://i.pinimg.com/1200x/84/f2/f1/84f2f1467865db4ec8f538fff6c054c9.jpg" alt="Momo Nishimiya">
+        <div class="cnt">
+          <h3>Momo Nishimiya</h3>
+          <div class="role">Kyoto</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Técnica de marionete remota (<em>Mechamaru</em>).</p>">
+        <img src="https://i.pinimg.com/1200x/a9/44/0e/a9440e72332c92e8e033f50383b358e7.jpg"
+          alt="Kokichi Muta (Mechamaru)">
+        <div class="cnt">
+          <h3>Kokichi Muta (Mechamaru)</h3>
+          <div class="role">Kyoto</div>
+        </div>
+      </div>
+
+      <!-- Clã Zenin / dirigentes -->
+      <div class="card media" data-info="<p>Chefe do clã Zenin. Velocidade e técnica de projeção.</p>">
+        <img src="https://i.pinimg.com/736x/d3/12/67/d312673c5d9f9f846a236f7df54c3f3d.jpg" alt="Naobito Zenin">
+        <div class="cnt">
+          <h3>Naobito Zenin</h3>
+          <div class="role">Chefe Zenin</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Atiradora; irmã de Maki.</p>">
+        <img src="https://i.pinimg.com/1200x/65/48/17/654817d99b90dd87f1331a47c35e13ed.jpg" alt="Mai Zenin">
+        <div class="cnt">
+          <h3>Mai Zenin</h3>
+          <div class="role">Kyoto</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Prodígio Zenin; veloz e agressivo.</p>">
+        <img src="https://i.pinimg.com/736x/cd/db/d3/cddbd3ded058b3bf77776c91d75af530.jpg" alt="Naoya Zenin">
+        <div class="cnt">
+          <h3>Naoya Zenin</h3>
+          <div class="role">Zenin</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Espadachim severo do clã Zenin.</p>">
+        <img src="https://i.pinimg.com/736x/c8/dd/c1/c8ddc19f02ba5b3e6df98cda90ad2350.jpg" alt="Ogi Zenin">
+        <div class="cnt">
+          <h3>Ogi Zenin</h3>
+          <div class="role">Zenin</div>
+        </div>
+      </div>
+
+      <!-- Administração -->
+      <div class="card media" data-info="<p>Diretor de Tóquio. Criador do Panda.</p>">
+        <img src="https://i.pinimg.com/1200x/12/bb/d1/12bbd1d2c922a7f7f8ba681940f8c101.jpg" alt="Masamichi Yaga">
+        <div class="cnt">
+          <h3>Masamichi Yaga</h3>
+          <div class="role">Diretor (Tóquio)</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Diretor de Kyoto. Conservador e exigente.</p>">
+        <img src="https://i.pinimg.com/736x/1a/ab/9b/1aab9b5ec33a3e7280d4393af124bdf0.jpg" alt="Yoshinobu Gakuganji">
+        <div class="cnt">
+          <h3>Yoshinobu Gakuganji</h3>
+          <div class="role">Diretor (Kyoto)</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Administrador/logística. Coordena missões e transporte.</p>">
+        <img src="https://i.pinimg.com/1200x/b6/9d/d4/b69dd471ad8c55ca4ab9491838a0bec5.jpg" alt="Kiyotaka Ijichi">
+        <div class="cnt">
+          <h3>Kiyotaka Ijichi</h3>
+          <div class="role">Administrador</div>
+        </div>
+      </div>
+
+      <!-- Outros notáveis -->
+      <div class="card media" data-info="<p>Carisma e manipulação de maldições. Antigo colega de Gojo.</p>">
+        <img src="https://i.pinimg.com/736x/e0/73/d5/e073d5ac71df31686a16e75838be3d5b.jpg" alt="Suguru Geto">
+        <div class="cnt">
+          <h3>Suguru Geto</h3>
+          <div class="role">Grau Especial</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Feiticeira de apoio; afinada em rituais e proteção.</p>">
+        <img src="https://i.pinimg.com/1200x/f2/56/51/f25651048e267ca0d7f5a34f140dd562.jpg" alt="Akari Nitta">
+        <div class="cnt">
+          <h3>Akari Nitta</h3>
+          <div class="role">Suporte</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- modal -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-inner">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <div id="modalRole" class="modal-role"></div>
+        <div id="modalInfo" class="modal-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Jujutsu Kaisen Guides • Feito com 💙
+  </footer>
+  <script>
+    (function () {
+      const KEY = "jjk-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const apply = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(KEY, m); };
+      apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => apply(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      const overlay = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalRole = document.getElementById('modalRole');
+      const modalInfo = document.getElementById('modalInfo');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(card) {
+        const img = card.querySelector('img')?.src || '';
+        const title = card.querySelector('h3')?.textContent || '';
+        const role = card.querySelector('.role')?.textContent || '';
+        modalImg.src = img; modalImg.alt = title;
+        modalTitle.textContent = title; modalRole.textContent = role;
+        modalInfo.innerHTML = card.dataset.info || '';
+        overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false'); modalClose.focus();
+      }
+      function closeModal() { overlay.classList.remove('active'); overlay.setAttribute('aria-hidden', 'true'); }
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.tabIndex = 0;
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
+      });
+      modalClose.addEventListener('click', closeModal);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
+    })();
+</script>
+  <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

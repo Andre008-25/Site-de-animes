@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DanDaDan • Relações</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/styles.css">
+    <style>
+        :root {
+            --accent: #7c3aed;
+            --accent-2: #06b6d4;
+            --bg: #fff;
+        }
+
+        [data-theme="dark"] {
+            --bg: #050506;
+            --surface: #111216;
+            --text: #e8e8e8;
+            --muted: #9aa0a6;
+            --accent: #a78bfa;
+            --accent-2: #22d3ee;
+            --shadow: 0 18px 38px rgba(0, 0, 0, .55)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text)
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--accent), #111827 70%);
+            color: #fff
+        }
+
+        .wrap {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 22px 18px
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        nav a,
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: rgba(255, 255, 255, .13);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .28);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700
+        }
+
+        ul.rels {
+            list-style: none;
+            gap: 10px;
+            padding: 0;
+        }
+
+        ul.rels li {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 12px
+        }
+
+        [data-theme="dark"] ul.rels li {
+            border-color: #242732
+        }
+
+        #themeToggle {
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <h1>Relações</h1>
+            <nav>
+                <a href="dandadan-index.html">Início</a><a href="dandadan-personagens.html">Personagens</a><a
+                    href="dandadan-aliens.html">Aliens</a><a href="dandadan-relacoes.html">Relações</a><a
+                    href="dandadan-batalhas.html">Batalhas</a><a href="dandadan-locais.html">Locais</a><a
+                    href="dandadan-agenda.html">Agenda</a><a href="dandadan-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <h2>Conexões principais</h2>
+            <ul class="rels">
+                <li><strong>Okarun ⇄ Momo</strong> — parceria, confiança e crescimento conjunto.</li>
+                <li><strong>Okarun ⇄ Aira</strong> — apoio psíquico, tática em missões.</li>
+                <li><strong>Momo ⇄ Seiko</strong> — relação familiar, afeto e proteção.</li>
+                <li><strong>Grupo ⇄ Aliens</strong> — conflito/curiosidade, investigação de fenómenos.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            const k = "dandan-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+            const apply = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(k, m); };
+            apply(localStorage.getItem(k) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+            b.onclick = () => apply(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        })();
+    </script>
+        <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

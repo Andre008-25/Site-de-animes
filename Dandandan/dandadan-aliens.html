@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DanDaDan • Aliens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <style>
+        :root {
+            --accent: #7c3aed;
+            --accent-2: #06b6d4;
+            --bg: #fff;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--accent), #111827 70%);
+            color: #fff;
+        }
+
+        /* Grid, card and modal styling handled by assets/styles.css */
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <h1>Aliens</h1>
+            <nav>
+                <a href="dandadan-index.html">Início</a> <a href="dandadan-personagens.html">Personagens</a> <a
+                    href="dandadan-aliens.html">Aliens</a> <a href="dandadan-relacoes.html">Relações</a> <a
+                    href="dandadan-batalhas.html">Batalhas</a> <a href="dandadan-locais.html">Locais</a> <a
+                    href="dandadan-agenda.html">Agenda</a> <a href="dandadan-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="grid">
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Turbo Granny"
+                data-info="<p>Espírito extremamente veloz e obsceno. Rival e depois aliada de Momo e Okarun.</p>">
+                <img loading="lazy" src="https://i.pinimg.com/736x/ef/b2/12/efb212c243f033e421022df82928ce9e.jpg" alt="Turbo Granny">
+                <div class="cnt">
+                    <h3>Turbo Granny</h3>
+                </div>
+            </div>
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Serpo Aliens"
+                data-info="<p>Alienígenas reptilianos hostis. Realizaram experimentos em humanos durante décadas.</p>">
+                <img loading="lazy" src="https://i.pinimg.com/736x/99/ce/52/99ce52d846003b575341a25592f49b5e.jpg" alt="Serpo Aliens">
+                <div class="cnt">
+                    <h3>Serpo Aliens</h3>
+                </div>
+            </div>
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Crab Alien"
+                data-info="<p>Entidade espacial semelhante a um caranguejo. Comunica com sons vibrantes.</p>">
+                <!-- substitui src inválido por placeholder para evitar imagem quebrada -->
+                <img loading="lazy" src="https://i.pinimg.com/736x/b9/6a/bf/b96abfd425bb479feddd812def68d00c.jpg" alt="Crab Alien">
+                <div class="cnt">
+                    <h3>Crab Alien</h3>
+                </div>
+            </div>
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Skeleton Alien"
+                data-info="<p>Esqueleto alienígena vivo. Movimenta-se como um inseto e caça energia espiritual.</p>">
+                <img loading="lazy" src="https://i.pinimg.com/1200x/40/a7/d3/40a7d3ba165cebc06706fbd3827aa64d.jpg" alt="Skeleton Alien">
+                <div class="cnt">
+                    <h3>Skeleton Alien</h3>
+                </div>
+            </div>
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Reiko (True Form)"
+                data-info="<p>Forma verdadeira da Ayase Reiko. Demónio poderoso com ilusões e manipulação psíquica.</p>">
+                <img loading="lazy" src="https://i.pinimg.com/736x/db/4a/ce/db4ace6f584013e9d9bf0f23f54e9098.jpg" alt="Reiko">
+                <div class="cnt">
+                    <h3>Reiko (True Form)</h3>
+                </div>
+            </div>
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Kito Men"
+                data-info="<p>Espírito do velho Kito, que controla corpos e possui força sobre-humana.</p>">
+                <img loading="lazy" src="https://i.pinimg.com/736x/da/26/af/da26afa488eeeb569d3936618276d8fb.jpg" alt="Kito Men">
+                <div class="cnt">
+                    <h3>Kito Men</h3>
+                </div>
+            </div>
+
+            <div class="card media" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Abrir Pequeno Alien"
+                data-info="<p>Alienígena pequeno e frágil, mas extremamente inteligente. Especialista em tecnologia.</p>">
+                <img loading="lazy" src="https://i.pinimg.com/736x/64/88/ed/6488edabd92153f4e6891bf080442f69.jpg" alt="Mini Alien">
+                <div class="cnt">
+                    <h3>Pequeno Alien (Mini Serpo)</h3>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+            <div class="modal-inner">
+                <img id="modalImg" class="modal-img" src="" alt="">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <div id="modalInfo" class="modal-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/site.js" defer></script>
+    <script>
+        (() => {
+            const k = "dandan-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+            const apply = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(k, m); };
+            apply(localStorage.getItem(k) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+            b.onclick = () => apply(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+            const o = document.getElementById('modalOverlay'), i = document.getElementById('modalImg'), t = document.getElementById('modalTitle'), n = document.getElementById('modalInfo'), x = document.getElementById('modalClose');
+
+            function open(c) {
+                const s = c.querySelector('img')?.src || '';
+                const title = c.querySelector('h3')?.textContent || '';
+                if (s) { i.src = s; i.alt = title; } else { i.removeAttribute('src'); i.alt = ''; }
+                t.textContent = title;
+                n.innerHTML = c.dataset.info || '';
+                o.classList.add('active');
+                o.setAttribute('aria-hidden', 'false');
+                x.focus();
+            }
+
+            function close() {
+                o.classList.remove('active');
+                o.setAttribute('aria-hidden', 'true');
+                i.removeAttribute('src');
+            }
+
+            // mantém a gravação de tabindex no HTML; listeners seguem
+            document.querySelectorAll('.card').forEach(c => {
+                c.addEventListener('click', () => open(c));
+                c.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        open(c);
+                    }
+                });
+            });
+
+            x.addEventListener('click', close);
+            o.addEventListener('click', e => { if (e.target === o) close(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && o.classList.contains('active')) close(); });
+        })();
+    </script>
+
+    <footer style="text-align:center;padding:16px;color:#6b7280">© 2024 DanDaDan Guides</footer>
+</body>
+
+</html>

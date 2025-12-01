@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chainsaw Man • Devils</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <style>
+        :root {
+            /* Chainsaw Man brand accents */
+            --accent: #b91c1c;
+            --accent-2: #f97316;
+            --bg: #fef6f2;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--accent), #7f1d1d);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap topbar">
+            <div class="brand">
+                <h1>Devils</h1>
+            </div>
+            <nav>
+                <a href="chainsaw-index.html">Início</a><a href="chainsaw-personagens.html">Personagens</a><a
+                    href="chainsaw-devils.html">Devils</a><a href="chainsaw-batalhas.html">Batalhas</a>
+                <a href="chainsaw-agenda.html">Agenda</a><a href="chainsaw-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="grid">
+
+            <div class="card media"
+                data-info="<p>Devil que personifica o medo de motosserras. Conectado diretamente a Denji.</p>">
+                <img src="https://i.pinimg.com/1200x/59/7a/3d/597a3d4a108cd7d7fb88bcbb7b4509a5.jpg"
+                    alt="Chainsaw Devil">
+                <div class="cnt">
+                    <h3>Chainsaw Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Control Devil: medo de ser controlado. Capaz de dominar humanos e Devils.</p>">
+                <img src="https://i.pinimg.com/736x/83/f0/c6/83f0c68bd85cd7bb95fd8d311f0eeacf.jpg" alt="Control Devil">
+                <div class="cnt">
+                    <h3>Control Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Curse Devil: concede poder em troca de tempo de vida. Sua maldição é fatal.</p>">
+                <img src="https://i.pinimg.com/736x/89/4a/2b/894a2b52766aaadb43d1ac006b6961d8.jpg" alt="Curse Devil">
+                <div class="cnt">
+                    <h3>Curse Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Fox Devil: muito usado por caçadores. Requer oferendas para cooperar.</p>">
+                <img src="https://i.pinimg.com/1200x/0e/31/d1/0e31d1c5db061f83fb64096a4f85b99f.jpg" alt="Fox Devil">
+                <div class="cnt">
+                    <h3>Fox Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Blood Devil: personifica o medo de sangue. Reencarnado como Power, extremamente impulsivo.</p>">
+                <img src="https://i.pinimg.com/736x/44/21/ab/4421aba6563a184780945bb9ac921df4.jpg"
+                    alt="Blood Devil (Power)">
+                <div class="cnt">
+                    <h3>Blood Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Gun Devil: medo global de armas de fogo. Uma das entidades mais destrutivas da humanidade.</p>">
+                <img src="https://i.pinimg.com/1200x/fc/f1/18/fcf118b5abb06e5a591cec4cb6e0ebcf.jpg" alt="Gun Devil">
+                <div class="cnt">
+                    <h3>Gun Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Ghost Devil: um Devil que responde ao medo do desconhecido. Usa braços invisíveis e ataques surpresa.</p>">
+                <img src="https://i.pinimg.com/1200x/e0/16/07/e016071c49f78e4d55a1b78c507fc788.jpg" alt="Ghost Devil">
+                <div class="cnt">
+                    <h3>Ghost Devil</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Eternity Devil: medo da eternidade. Capaz de prender vítimas em loops temporais intermináveis.</p>">
+                <img src="https://i.pinimg.com/736x/b1/e6/4a/b1e64a0eecb725ab1f582ee33cb60116.jpg" alt="Eternity Devil">
+                <div class="cnt">
+                    <h3>Eternity Devil</h3>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+            <div class="modal-inner">
+                <img id="modalImg" class="modal-img" src="" alt="">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <div id="modalInfo" class="modal-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

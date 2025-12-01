@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DanDaDan • Personagens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <h1>Personagens</h1>
+            <nav>
+                <a href="dandadan-index.html">Início</a><a href="dandadan-personagens.html">Personagens</a><a
+                    href="dandadan-aliens.html">Aliens</a><a href="dandadan-relacoes.html">Relações</a><a
+                    href="dandadan-batalhas.html">Batalhas</a><a href="dandadan-locais.html">Locais</a><a
+                    href="dandadan-agenda.html">Agenda</a><a href="dandadan-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="grid">
+
+            <div class="card media"
+                data-info="<p>Protagonista tímido e curioso. Ganha poderes após um encontro sobrenatural.</p>">
+                <img src="https://i.pinimg.com/736x/39/66/35/396635089f4aeb80239f3831c6f14e26.jpg" alt="Okarun (Ken)">
+                <div class="cnt">
+                    <h3>Okarun (Ken)</h3>
+                </div>
+            </div>
+
+            <div class="card media" data-info="<p>Coração forte e personalidade determinada. Sensível ao sobrenatural.</p>">
+                <img src="https://i.pinimg.com/736x/2d/7d/4b/2d7d4b9971a3fb5794ed0cd2391e67eb.jpg" alt="Momo Ayase">
+                <div class="cnt">
+                    <h3>Momo Ayase</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Usuária de energia espiritual e extremamente competitiva. Habilidade física elevada.</p>">
+                <img src="https://i.pinimg.com/736x/f7/35/ec/f735ec0f1b23c96aa45f0440d4845804.jpg" alt="Aira Shiratori">
+                <div class="cnt">
+                    <h3>Aira Shiratori</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Avó de Momo, poderosa médium e exorcista. Humor forte e experiência vasta.</p>">
+                <img src="https://i.pinimg.com/736x/b2/41/d8/b241d8969fa33004d2f2d5b6c1eb1a2b.jpg" alt="Seiko Ayase">
+                <div class="cnt">
+                    <h3>Seiko Ayase</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Amigo de infância de Momo. Mais tarde ganha habilidades sobrenaturais misteriosas.</p>">
+                <img src="https://i.pinimg.com/1200x/8a/17/a5/8a17a50e11c2f1b23e99f25d8434b766.jpg" alt="Jiji">
+                <div class="cnt">
+                    <h3>Jiji</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Forma espiritual poderosa e sensual ligada a Jiji. Possui capacidades de manipulação corporal.</p>">
+                <img src="https://static.wikia.nocookie.net/dandadan/images/3/34/Daikokuten_Depiction.png/revision/latest?cb=20251015144823" alt="Eros Deity">
+                <div class="cnt">
+                    <h3>Eros Deity</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Aterrorizante yokai que persegue humanos. Mais tarde se torna aliada do grupo.</p>">
+                <img src="https://i.pinimg.com/736x/51/56/94/515694353a4cb81f6863ac000891ba3d.jpg" alt="Turbo Granny">
+                <div class="cnt">
+                    <h3>Turbo Granny</h3>
+                </div>
+            </div>
+
+            <div class="card media"
+                data-info="<p>Alien hostil responsável por diversos ataques e abduções. Inteligência avançada.</p>">
+                <img src="https://i.pinimg.com/736x/c5/f2/1e/c5f21e88a35f08c62d340685070f2858.jpg"
+                    alt="Serpo Alien Leader">
+                <div class="cnt">
+                    <h3>Serpo Alien (Líder)</h3>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+            <div class="modal-inner">
+                <img id="modalImg" class="modal-img" src="" alt="">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <div id="modalInfo" class="modal-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

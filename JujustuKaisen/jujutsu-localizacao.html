@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jujutsu Kaisen • Localização</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    :root {
+      --accent: #1e3a8a;
+      --accent-2: #0284c7;
+      --bg: #f6f7f9;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-2: #0ea5e9;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--accent), #0f172a 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    nav a,
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .map {
+      width: 100%;
+      min-height: 420px;
+      border-radius: 16px;
+      box-shadow: var(--shadow)
+    }
+
+    #themeToggle {
+      cursor: pointer
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Localização</h1>
+      <nav>
+        <a href="jujutsu-index.html">Início</a><a href="jujutsu-feiticeiros.html">Feiticeiros</a><a
+          href="jujutsu-maldicoes.html">Maldições</a><a href="jujutsu-clas.html">Clãs</a><a
+          href="batalhas-jjk.html">Batalhas</a><a href="jujutsu-agenda.html">Agenda</a><a
+          href="jujutsu-localizacao.html">Localização</a><a href="jujutsu-contacto.html">Contacto</a>
+        <button id="themeToggle" class="btn" type="button">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Jujutsu High (Tóquio)</h2>
+      <iframe class="map" loading="lazy" allowfullscreen
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27817761.849219702!2d115.6802534519563!3d31.668800543143206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34674e0fd77f192f%3A0xf54275d47c665244!2zSmFww6Nv!5e0!3m2!1spt-PT!2spt!4v1762879987907!5m2!1spt-PT!2spt"
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p style="color:var(--muted);margin:.75rem 0 0">Mapa meramente ilustrativo.</p>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Jujutsu Kaisen Guides • Feito com 💙
+  </footer>
+  <script>
+    (function () {
+      const KEY = "jjk-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const apply = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(KEY, m); }
+      apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => apply(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    })();
+</script>
+  <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

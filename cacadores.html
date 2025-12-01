@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demon Slayer • Caçadores</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --accent: #b91c1c;
+      --accent-2: #0f766e;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .12);
+      --radius: 18px
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --accent: #ef4444;
+      --accent-2: #14b8a6;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, #1b1f24, #111827 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .btn,
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 22px 0
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s, filter .25s;
+    }
+
+    [data-theme="dark"] .card {
+      border-color: #1f2937
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      flex: 0 0 160px;
+      transition: transform .35s ease, filter .25s ease;
+    }
+
+    .cnt {
+      padding: 14px;
+      flex: 1 1 auto
+    }
+
+    .card .cnt {
+      transition: transform .28s ease
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, .25))
+    }
+
+    .card:hover img {
+      transform: scale(1.08) rotate(1.5deg);
+      filter: brightness(1.03)
+    }
+
+    .card:hover .cnt {
+      transform: translateY(-6px)
+    }
+
+    .cnt {
+      padding: 14px 14px 16px
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: var(--accent-2)
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 92%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .modal-inner {
+      position: relative;
+      padding-top: 6px;
+      text-align: center
+    }
+
+    .modal-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-2);
+      display: block;
+      margin: 0 auto 12px
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2)
+    }
+
+    .modal-role {
+      margin: 6px 0 12px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .modal-info {
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: left
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Caçadores</h1>
+      <nav>
+        <a href="index.html">Início</a><a href="hashiras.html">Hashiras</a><a href="demonios.html">Onis</a>
+        <a href="cacadores.html">Caçadores</a><a href="familia.html">Família & Ubuyashiki</a><a href="batalhas.html">Batalhas</a><a
+          href="contactos.html">Contactos</a>
+          <a href="JujustuKaisen/jujutsu-index.html" target="_blank" rel="noopener noreferrer">Jujutsu Kaisen</a>
+        <a href="Dandandan\dandadan-index.html" target="_blank" rel="noopener noreferrer">DanDanDan</a>
+        <a href="Chainsawman/chainsaw-index.html" target="_blank" rel="noopener noreferrer">Chainsaw Man</a>
+        
+
+        <button id="themeToggle" class="btn" type="button">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <div class="card media"
+        data-info="<p>Tanjiro é um Caçador de Demônios determinado e gentil, conhecido por sua habilidade com a espada e seu espírito indomável.</p>">
+        <img src="https://i.pinimg.com/736x/b6/a0/64/b6a064006e8965bdd40128bbc8618a54.jpg" alt="Tanjiro Kamado">
+        <div class="cnt">
+          <h3>Tanjiro Kamado</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Nezuko, irmã de Tanjiro, é uma Demônio que viaja com ele. Ela mantém sua humanidade e luta ao lado do irmão.</p>">
+        <img src="https://i.pinimg.com/1200x/79/b8/36/79b83677da06bf4f9f423ea2f6296440.jpg" alt="Nezuko Kamado">
+        <div class="cnt">
+          <h3>Nezuko Kamado</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Zenitsu é um Caçador de Demônios medroso, mas extremamente habilidoso quando está inconsciente. Ele usa a técnica do Som do Trovão.</p>">
+        <img src="https://i.pinimg.com/736x/3f/0f/ce/3f0fce2af4b1a5b05544a62700516b88.jpg" alt="Zenitsu Agatsuma">
+        <div class="cnt">
+          <h3>Zenitsu Agatsuma</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Inosuke é um Caçador de Demônios selvagem e impulsivo, criado por javalis. Ele usa duas espadas e tem uma personalidade feroz.</p>">
+        <img src="https://i.pinimg.com/736x/15/d3/5d/15d35d058c0c1ba5abfe546bd82e39ee.jpg" alt="Inosuke Hashibira">
+        <div class="cnt">
+          <h3>Inosuke Hashibira</h3>
+        </div>
+      </div>
+
+      <div class="card media"
+        data-info="<p>Kanao é uma Caçadora de Demônios calma e habilidosa, que usa técnicas de respiração da Flor. Ela é uma aliada valiosa.</p>">
+        <img src="https://i.pinimg.com/736x/77/15/5d/77155dd82779e1d373f47e8af7517d49.jpg" alt="Kanao Tsuyuri">
+        <div class="cnt">
+          <h3>Kanao Tsuyuri</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Genya é um Caçador de Demônios que pode usar as habilidades dos Demônios que come. Ele é impulsivo e leal aos amigos.</p>">
+        <img src="https://i.pinimg.com/736x/2c/ff/4a/2cff4a1904182f43a2520ec4edb295bd.jpg" alt="Genya Shinazugawa">
+        <div class="cnt">
+          <h3>Genya Shinazugawa</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Sabito foi um Caçador de Demônios e mentor de Tanjiro. Ele aparece para guiar Tanjiro em sua jornada.</p>">
+        <img src="https://i.pinimg.com/736x/c2/48/f3/c248f36d7cdc022c59d871c84cdd30e8.jpg" alt="Sabito">
+        <div class="cnt">
+          <h3>Sabito</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Makomo foi uma Caçadora de Demônios e mentora de Tanjiro. Ela o ensinou sobre as técnicas de respiração.</p>">
+        <img src="https://i.pinimg.com/736x/86/83/55/86835510c232a4c7b022dc586024e0e7.jpg" alt="Makomo">
+        <div class="cnt">
+          <h3>Makomo</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Yae foi uma habitante do vilarejo de Tanjiro e desempenhou um papel importante em sua infância.</p>">
+        <img src="https://i.pinimg.com/736x/cd/f6/88/cdf6881ecf3d949b2d31801e39602071.jpg" alt="Yae (vilarejo)">
+        <div class="cnt">
+          <h3>Yae (vilarejo)</h3>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Murata é um Caçador de Demônios que aparece brevemente na história, mas é lembrado por sua bravura.</p>">
+      <img src="https://i.pinimg.com/736x/14/b5/17/14b5179524cdc805b07f79832fe00dcb.jpg" alt="Murata">
+      <div class="cnt">
+        <h3>Murata</h3>
+      </div>
+    </div>
+    <div class="card media"
+      data-info="<p>Kazumi é um personagem de fundo que aparece no arco do Trem Infinito. Ele é um dos passageiros do trem.</p>">
+      <img src="https://i.pinimg.com/736x/59/3a/24/593a24e4a2fc949f8a3678b6e0890301.jpg" alt="Kazumi">
+      <div class="cnt">
+        <h3>Kazumi</h3>
+      </div>
+    </div>
+    <div class="card media"
+      data-info="<p>Sakonji Urokodaki é o mentor de Tanjiro e o ensina a ser um Caçador de Demônios. Ele usa uma máscara de pedra.</p>">
+      <img src="https://i.pinimg.com/736x/8f/ad/81/8fad81c8337e59e43983b1f2bc077b4f.jpg" alt="Sakonji Urokodaki">
+      <div class="cnt">
+        <h3>Sakonji Urokodaki</h3>
+      </div>
+    </div>
+    <div class="card media"
+      data-info="<p>Jigoro Kuwajima é um dos Hashiras e mentor de Zenitsu. Ele é um espadachim extremamente habilidoso.</p>">
+      <img src="https://i.pinimg.com/1200x/9c/b6/43/9cb643dab209dec835822e1b0901585a.jpg" alt="Jigoro Kuwajima">
+      <div class="cnt">
+        <h3>Jigoro Kuwajima</h3>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-inner">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <div id="modalRole" class="modal-role"></div>
+        <div id="modalInfo" class="modal-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Demon Slayer Guides • Feito com ❤️
+  </footer>
+  <script>
+    (function () {
+      const KEY = "ds-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const applyTheme = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(KEY, m); };
+      applyTheme(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => applyTheme(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      const overlay = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalRole = document.getElementById('modalRole');
+      const modalInfo = document.getElementById('modalInfo');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(card) {
+        const img = card.querySelector('img')?.src || '';
+        const title = card.querySelector('h3')?.textContent || '';
+        const role = card.querySelector('.cnt h3 + *')?.textContent || card.querySelector('.cnt h3')?.nextElementSibling?.textContent || '';
+        modalImg.src = img; modalImg.alt = title; modalTitle.textContent = title; modalRole.textContent = role;
+        modalInfo.innerHTML = card.dataset.info || '<p>Informação sobre ' + title + '.</p>';
+        overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false'); modalClose.focus();
+      }
+      function closeModal() { overlay.classList.remove('active'); overlay.setAttribute('aria-hidden', 'true'); }
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (!card.hasAttribute('data-info')) card.dataset.info = '<p>Caçador relevante na história.</p>';
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
+        card.setAttribute('tabindex', '0');
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
+    })();
+  </script>
+</body>
+
+</html>

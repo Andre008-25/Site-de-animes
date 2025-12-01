@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Demon Slayer • Início</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/styles.css">
+	<style>
+		:root {
+			--accent: #b91c1c;
+			--accent-2: #0f766e;
+			--bg: #fff;
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<div class="wrap topbar">
+			<div class="brand">
+				<h1>Demon Slayer Guia</h1>
+			</div>
+
+			<nav>
+				<a href="index.html">Início</a>
+				<a href="hashiras.html">Hashiras</a>
+				<a href="demonios.html">Onis</a>
+				<a href="cacadores.html">Caçadores</a>
+				<a href="familia.html">Família & Ubuyashiki</a>
+				<a href="batalhas.html">Batalhas</a>
+				<a href="agenda.html">Agenda</a>
+				<a href="contactos.html">Contactos</a>
+				<a href="JujustuKaisen/jujutsu-index.html" target="_blank" rel="noopener noreferrer">Jujutsu Kaisen</a>
+				<a href="Dandandan\dandadan-index.html" target="_blank" rel="noopener noreferrer">DanDanDan</a>
+				<a href="Chainsawman/chainsaw-index.html" target="_blank" rel="noopener noreferrer">Chainsaw Man</a>
+				<button id="themeToggle" class="btn" type="button">🌙</button>
+			</nav>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<section class="card">
+			<h2>Comece por aqui</h2>
+			<p>Navegue pelos <strong>Hashiras</strong>, <strong>Demônios</strong>, <strong>Caçadores</strong> e famílias.</p>
+		</section>
+
+		<section class="card">
+			<h2>Em destaque</h2>
+			<div class="gallery">
+				<a class="thumb thumb-card" href="hashiras.html">
+					<img src="https://i.pinimg.com/1200x/ff/60/11/ff6011f1da0a417aea56f2df12cca04a.jpg" alt="Hashiras">
+					<span class="cap">Hashiras</span>
+				</a>
+				<a class="thumb thumb-card" href="demonios.html">
+					<img src="https://i.pinimg.com/1200x/71/3b/5e/713b5ecf361497f7436d4d27ce5a9813.jpg" alt="Onis">
+					<span class="cap">Onis</span>
+				</a>
+				<a class="thumb thumb-card" href="cacadores.html">
+					<img src="https://i.pinimg.com/1200x/4a/75/8c/4a758cf9604bb67f240454b104b829c4.jpg" alt="Caçadores">
+					<span class="cap">Caçadores</span>
+				</a>
+				<a class="thumb thumb-card" href="familia.html">
+					<img src="https://i.pinimg.com/736x/31/cc/dc/31ccdc4420a2d9f902388cf355d61770.jpg" alt="Família">
+					<span class="cap">Família</span>
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<footer>© 2025 Demon Slayer – Guia de Personagens.</footer>
+
+	<script>
+		(function () {
+			const KEY = "ds-theme", root = document.documentElement, btn = document.getElementById("themeToggle");
+			const apply = m => { root.setAttribute("data-theme", m); btn.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(KEY, m); };
+			apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+			btn.onclick = () => apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+		})();
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chainsaw • Agenda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><h1>Agenda</h1></div>
+      <nav>
+        <a href="chainsaw-index.html">Início</a>
+        <a href="chainsaw-personagens.html">Personagens</a>
+        <a href="chainsaw-devils.html">Devils</a>
+        <a href="chainsaw-batalhas.html">Batalhas</a>
+        <a href="chainsaw-agenda.html">Agenda</a>
+        <a href="chainsaw-contacto.html">Contacto</a>
+    
+        <button id="themeToggle" class="btn" type="button">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="cal-header">
+        <div class="cal-actions">
+          <button id="prev" class="btn-small">◀ Anterior</button>
+          <div class="cal-title" id="title"></div>
+          <button id="next" class="btn-small">Seguinte ▶</button>
+          <button id="today" class="btn-ghost">Hoje</button>
+        </div>
+        <div class="muted">Clique num dia para adicionar/ver eventos</div>
+      </div>
+
+      <div class="grid-names" id="names"></div>
+      <div class="grid-days" id="grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h3 id="mTitle">Eventos</h3>
+        <button id="close" class="btn-small">Fechar</button>
+      </div>
+      <div class="muted" id="mDate" style="margin-bottom:10px"></div>
+
+      <div class="row">
+        <div class="field">
+          <label>Hora</label>
+          <input type="time" id="fTime" value="09:00">
+        </div>
+        <div class="field">
+          <label>Categoria</label>
+          <select id="fKind">
+            <option>Treinos</option>
+            <option>Missões</option>
+            <option>Sistema</option>
+            <option>Site</option>
+            <option>Avisos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:8px">
+        <label>Título</label>
+        <input type="text" id="fTitle" placeholder="Título do evento">
+      </div>
+      <div class="field">
+        <label>Local (opcional)</label>
+        <input type="text" id="fLoc" placeholder="Local">
+      </div>
+      <div class="field">
+        <label>Notas (opcional)</label>
+        <textarea id="fNotes" rows="2" placeholder="Detalhes"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="add" class="btn-small">Adicionar evento</button>
+        <button id="clearDay" class="btn-small" title="Apagar todos deste dia">Apagar dia</button>
+      </div>
+
+      <h4 style="margin:14px 0 6px">Eventos deste dia</h4>
+      <div id="evList" class="evlist"></div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:16px;color:#6b7280">© 2024 Chainsaw Man Guides</footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

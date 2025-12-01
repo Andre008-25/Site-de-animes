@@ -1,0 +1,494 @@
+/* Unified theme variables (kept minimal so pages can override accent via CSS variables on :root if needed) */
+:root {
+  --bg: #fff;
+  --surface: #fafafa;
+  --text: #151515;
+  --muted: #6b7280;
+  --accent: #b91c1c; /* default (can be overridden per franchise) */
+  --accent-2: #0f766e;
+  --ring: #ef4444;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(0,0,0,.08);
+  --media-height: 300px;      /* increased from 160/140 */
+  --card-img-height: 240px;   /* increased from 140 */
+  --index-thumb-height: 260px;/* increase index thumbs */
+  
+  /* Layout compact global variables */
+	--card-padding: 12px; /* smaller cards */
+	--card-margin: 12px;
+	--card-radius: 12px;
+	--card-min: 220px;          /* slightly wider cards to fit larger images */
+	--media-height: 140px; /* smaller media / vcard height */
+}
+
+[data-theme="dark"] {
+  --bg: #050506;
+  --surface: #111216;
+  --text: #e8e8e8;
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --shadow: 0 20px 45px rgba(0, 0, 0, .45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shared header / topbar simple layout */
+header { padding: 16px 0; background: linear-gradient(120deg, var(--accent), #111827 70%); color: #fff; }
+.topbar { display:flex; align-items:center; justify-content: space-between; gap: 12px; }
+
+.wrap {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 22px 18px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nav a,
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .10);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .25);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn { background: rgba(255,255,255,.1); border-radius: 999px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.20); cursor: pointer; font-weight:700; color:#fff; }
+.btn-small { padding: 8px 12px; border-radius: 10px; border: 1px solid #e5e7eb; background: var(--surface); color: var(--text); font-weight:700; cursor:pointer; }
+.btn-ghost { background: transparent; border: 1px solid currentColor; padding: 10px 14px; border-radius: 10px; font-weight:800; cursor: pointer; }
+
+#themeToggle {
+  cursor: pointer;
+}
+
+h1 {
+  margin: 0 0 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .06);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .20s ease, box-shadow .20s ease;
+  padding: var(--card-padding);
+  margin: var(--card-margin) 0;
+}
+
+.card img {
+  width: 100%;
+  height: var(--card-img-height); /* antes: 120px */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cnt {
+  padding: 10px;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: var(--accent-2);
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* MEDIA CARDS: imagem + legenda sobreposta (rodapé) */
+.card.media {
+  padding: 0; /* remove o padding do .card normal */
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  display: block;
+}
+
+.card.media img,
+.card.media .thumb img,
+.vcard .thumb img { 
+  height: var(--media-height);
+  object-fit: cover;
+}
+
+/* thumb-card (index highlights) smaller min-height */
+.thumb.thumb-card { min-height: calc(var(--card-img-height) + 8px); }
+
+/* vcard: ensure thumb uses compact height */
+.vcard .thumb img { height: var(--media-height); }
+
+/* small subtitle/muted meta inside overlay */
+.card.media .cnt .meta {
+  color: rgba(255,255,255,0.85);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Image hover expansion */
+.card.media:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.02);
+}
+
+/* Video cards + video player (unified for 'vcard' uses across pages) */
+.vcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .25s;
+  padding: 0;
+}
+
+.vcard .thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.vcard .thumb img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Make play button consistent with 'Demon Slayer' (small pill in bottom-left) */
+.vcard .play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.vcard .play:hover {
+  transform: scale(1.04);
+}
+
+/* Ensure vcard's play button is accessible */
+.vcard .play { z-index: 2; }
+
+/* Ensure links in gallery look like cards and use consistent cap style */
+.thumb { display:block; text-decoration:none; color:inherit; }
+
+/* Ensure gallery captions match design */
+.thumb .cap {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, .7);
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25));
+}
+
+/* Calendar */
+.grid-names, .grid-days { display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; }
+.dayname { font-weight:700; text-align:center; color:var(--muted); }
+.cell { min-height:100px; border:1px solid #e5e7eb; border-radius:8px; padding:8px; background:rgba(0,0,0,.02); display:flex; flex-direction:column; gap:6px; position:relative; cursor:pointer; }
+.cell.other { opacity:.45; }
+.num { font-weight:800; font-size:.95rem; }
+.todayTag { position:absolute; top:8px; right:8px; font-size:.7rem; padding:2px 6px; border-radius:999px; background:var(--accent); color:#fff; }
+
+/* Event chips */
+.ev { font-size:.85rem; border-left:3px solid var(--accent); padding-left:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ev[data-k="Treinos"] { border-left-color:#0ea5e9; }
+.ev[data-k="Missões"] { border-left-color:#f59e0b; }
+.ev[data-k="Sistema"] { border-left-color:#22c55e; }
+.ev[data-k="Site"] { border-left-color:#a78bfa; }
+.ev[data-k="Avisos"] { border-left-color:#ef4444; }
+
+/* Modal / overlay */
+.overlay, .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); backdrop-filter: blur(3px); align-items:center; justify-content:center; z-index:999; }
+.overlay.active, .modal-overlay.active { display:flex; }
+.modal { width:min(92%,560px); background:var(--surface); border-radius:12px; padding:18px; border:1px solid rgba(0,0,0,.06); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.modal-inner {
+  position: relative;
+  padding-top: 6px;
+  text-align: center;
+}
+
+.modal-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent-2);
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.modal-info {
+  color: var(--text);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* small utilities */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* utilities & responsiveness */
+.container { max-width: 1150px; margin:0 auto; padding: 18px; }
+@media (max-width:640px) { .wrap, .container { padding: 12px; } }
+
+/* Improve focus states and accessibility */
+.card:focus,
+.vcard:focus,
+.btn:focus,
+button:focus,
+a:focus { 
+  outline: 3px solid rgba(59,130,246,.18);
+  outline-offset: 3px;
+  box-shadow: 0 8px 30px rgba(59,130,246,.08);
+}
+
+/* softer hover transform and better reduced motion handling */
+@media (prefers-reduced-motion: reduce) {
+  .card, .vcard, .thumb img { transition: none !important; transform: none !important; }
+}
+
+/* Ensure consistent image height for media cards */
+.card.media img,
+.card.media .thumb img,
+.vcard .thumb img {
+  height: var(--media-height);
+  object-fit: cover;
+}
+
+/* Slightly subtler scale on hover */
+.card:hover { transform: translateY(-6px) scale(1.015); }
+
+/* Larger, gentler shadows for improved contrast while preserving compact look */
+:root { --shadow: 0 12px 36px rgba(0,0,0,.09); }
+[data-theme="dark"] { --shadow: 0 14px 38px rgba(0,0,0,.36); }
+
+/* Improve overlay and modal contrast to ensure the media cards look pop */
+.modal { box-shadow: 0 24px 80px rgba(0,0,0,.48); }
+
+/* Make play button visually accessible (higher contrast) */
+.vcard .play {
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+/* Cap positioning improvement (consistent with screenshot) */
+.thumb .cap {
+  left: 10px;
+  bottom: 10px;
+  font-size: .95rem;
+  padding: 8px 10px;
+}
+
+/* Add subtle border to images for clear separation on light bg */
+.card img, .thumb img, .vcard .thumb img {
+  border: 1px solid rgba(0,0,0,.04);
+}
+
+/* Explicit class to keep classic card layout even if data/img exists */
+.card.no-media {
+  /* Reset any 'media' specific layout if present */
+  padding: 24px; /* keep standard card spacing */
+  position: relative;
+}
+
+.card.no-media img {
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+}
+
+/* .card.media remains the overlay variant */
+/* Ensure gallery thumbnails keep original behavior */
+.gallery .thumb {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: block;
+}
+
+/* Highlight thumb card variant used on index 'Em destaque' */
+.thumb.thumb-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: transform .32s ease, filter .32s ease;
+  min-height: var(--media-height);
+}
+
+.thumb.thumb-card img {
+  width: 100%;
+  height: var(--card-img-height); /* antes: 110px */
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease, filter .25s ease;
+}
+
+/* Bottom overlay for caption */
+.thumb.thumb-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+}
+
+/* Prominent caption */
+.thumb.thumb-card .cap {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25));
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Hover / focus effects */
+.thumb.thumb-card:hover,
+.thumb.thumb-card:focus {
+  transform: translateY(-6px) scale(1.02);
+  filter: brightness(1.02);
+  outline: none;
+}
+
+/* keyboard focus visible */
+.thumb.thumb-card:focus {
+  outline: 3px solid rgba(59,130,246,.18);
+  outline-offset: 4px;
+}
+
+/* Make caption responsive and not overlap too much on small screens */
+@media (max-width:680px) {
+  .thumb.thumb-card { min-height: 160px; }
+  .thumb.thumb-card .cap { left: 10px; bottom: 10px; font-size: .95rem; padding: 6px 8px; }
+}
+
+/* gallery: small side-by-side cards */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* small cards side-by-side */
+  gap: 12px;
+}
+
+/* thumb-card: compact card (image on top, caption below) */
+.thumb.thumb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  padding: 0;
+  min-height: calc(var(--index-thumb-height) + 44px); /* ensure space for caption */
+}
+
+.thumb.thumb-card img {
+  width: 100%;
+  height: var(--index-thumb-height); /* use the index-specific height */
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  transition: transform .25s ease, filter .25s ease;
+}
+
+/* make the height smaller on small screens */
+@media (max-width:680px) {
+  :root { --index-thumb-height: 140px; } /* reduced on mobile */
+  .thumb.thumb-card { min-height: calc(var(--index-thumb-height) + 38px); }
+  .thumb.thumb-card img { height: var(--index-thumb-height); }
+}

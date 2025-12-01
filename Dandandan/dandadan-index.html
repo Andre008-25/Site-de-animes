@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DanDaDan • Início</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    
+    <style>
+        :root {
+            --accent: #7c3aed;
+            --accent-2: #06b6d4;
+            --bg: #fff;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--accent), #111827 70%);
+            color: #fff;
+        }
+
+        /* Keep only page-specific micro rules, let the rest (cards, grid, modal) use assets/styles.css */
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap topbar">
+            <div class="brand">
+                <h1>DanDaDan • Guia</h1>
+            </div>
+            <nav>
+                <a href="dandadan-index.html">Início</a>
+                <a href="dandadan-personagens.html">Personagens</a>
+                <a href="dandadan-aliens.html">Aliens</a>
+                <a href="dandadan-relacoes.html">Relações</a>
+                <a href="dandadan-batalhas.html">Batalhas</a>
+                <a href="dandadan-locais.html">Locais</a>
+                <a href="dandadan-agenda.html">Agenda</a>
+                <a href="dandadan-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙 Dark</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <h2>Comece por aqui</h2>
+            <p>Explora <strong>Personagens</strong>, <strong>Aliens</strong>, <strong>Relações</strong>,
+                <strong>Batalhas</strong> e mais.
+            </p>
+        </section>
+        <section class="card">
+            <h2>Em destaque</h2>
+            <div class="gallery">
+                <a class="thumb" href="dandadan-personagens.html"><img
+                        src="https://i.pinimg.com/1200x/c1/ee/40/c1ee406fac335a13e17ff3d1f0eb3456.jpg" alt=""><span
+                        class="cap">Personagens</span></a>
+                <a class="thumb" href="dandadan-aliens.html"><img
+                        src="https://i.pinimg.com/1200x/fb/56/16/fb561698ac0cf7b27e95ba3d28c92a1f.jpg" alt=""><span
+                        class="cap">Aliens</span></a>
+               
+              
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2025 DanDaDan – Guia de Personagens.</footer>
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

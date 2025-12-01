@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jujutsu Kaisen • Maldições</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    :root {
+      --accent: #1e3a8a;
+      --accent-2: #0284c7;
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1b1b1b;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .12)
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111827;
+      --text: #e5e7eb;
+      --accent: #3b82f6;
+      --accent-2: #0ea5e9;
+      --shadow: 0 20px 45px rgba(0, 0, 0, .45)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--accent), #0f172a 70%);
+      color: #fff
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 22px 18px
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    nav a,
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    #themeToggle {
+      cursor: pointer
+    }
+
+    h1 {
+      margin: 0 0 8px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 22px 0
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform .25s
+    }
+
+    [data-theme="dark"] .card {
+      border-color: #1f2937
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover
+    }
+
+    .cnt {
+      padding: 14px
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: var(--accent-2)
+    }
+
+    .role {
+      font-weight: 700;
+      color: var(--accent)
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02)
+    }
+
+    /* modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 92%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+      border: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    [data-theme="dark"] .modal {
+      border-color: #1f2937
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .modal-inner {
+      position: relative;
+      padding-top: 6px;
+      text-align: center
+    }
+
+    .modal-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-2);
+      display: block;
+      margin: 0 auto 12px
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-2)
+    }
+
+    .modal-role {
+      margin: 6px 0 12px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .modal-info {
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: left
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      opacity: .8
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Maldições</h1>
+      <nav>
+        <a href="jujutsu-index.html">Início</a><a href="jujutsu-feiticeiros.html">Feiticeiros</a><a
+          href="jujutsu-maldicoes.html">Maldições</a><a href="jujutsu-clas.html">Clãs</a><a
+          href="batalhas-jjk.html">Batalhas</a><a href="jujutsu-agenda.html">Agenda</a><a
+          href="jujutsu-localizacao.html">Localização</a><a href="jujutsu-contacto.html">Contacto</a>
+        <button id="themeToggle" class="btn" type="button">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- Rei das Maldições -->
+      <div class="card media" data-info="<p>‘Rei das Maldições’. Poder colosal, múltiplas Técnicas Inatas e Domínio.</p>">
+        <img src="https://i.pinimg.com/736x/30/b9/67/30b967b7f06d4757516f7df3e521450f.jpg" alt="Ryomen Sukuna">
+        <div class="cnt">
+          <h3>Ryomen Sukuna</h3>
+          <div class="role">Especial</div>
+        </div>
+      </div>
+
+      <!-- Desastres -->
+      <div class="card media"
+        data-info="<p>Maldição de desastro natural (vulcões/fogo). Especialista em chamas e Domínio.</p>">
+        <img src="https://i.pinimg.com/1200x/67/bb/46/67bb46ac18a78731583e9152a47ae943.jpg" alt="Jogo">
+        <div class="cnt">
+          <h3>Jogo</h3>
+          <div class="role">Especial — Desastre</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Florestas/vida vegetal. Regeneração e ataques de raízes; Domínio: Jardim.</p>">
+        <img src="https://i.pinimg.com/736x/ac/81/06/ac8106901bf3ffbe863b91ab9a84b1d5.jpg" alt="Hanami">
+        <div class="cnt">
+          <h3>Hanami</h3>
+          <div class="role">Especial — Desastre</div>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Oceano/mares. Invocações aquáticas e Domínio ‘Horizon of the Captivating Skandha’.</p>">
+        <img src="https://i.pinimg.com/1200x/9a/82/fe/9a82fe13b70b861db92f721d2646f8b0.jpg" alt="Dagon">
+        <div class="cnt">
+          <h3>Dagon</h3>
+          <div class="role">Especial — Desastre</div>
+        </div>
+      </div>
+      <div class="card media"
+        data-info="<p>Transfiguração Ociosa: manipula almas/corpos. Domínio: ‘Self-Embodiment of Perfection’.</p>">
+        <img src="https://i.pinimg.com/736x/62/08/33/6208335d5a61a7bcd6d8890e9a877764.jpg" alt="Mahito">
+        <div class="cnt">
+          <h3>Mahito</h3>
+          <div class="role">Especial — Desastre</div>
+        </div>
+      </div>
+
+      <!-- Pinturas da Morte -->
+      <div class="card media" data-info="<p>Híbrido humano/maldição. Manipulação do Sangue (versão amaldiçoada).</p>">
+        <img src="https://i.pinimg.com/1200x/18/69/2f/18692f5f32c5fa07b6f4d9772a00a9e8.jpg" alt="Choso">
+        <div class="cnt">
+          <h3>Choso</h3>
+          <div class="role">Pintura da Morte Nº1</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Secreção corrosiva/putrefação; ataques combinados com Kechizu.</p>">
+        <img src="https://i.pinimg.com/1200x/19/36/3b/19363b13d161aef65f1473d0b4b00cdf.jpg" alt="Eso">
+        <div class="cnt">
+          <h3>Eso</h3>
+          <div class="role">Pintura da Morte Nº2</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Putrefação; projéteis corrosivos. Mais impulsivo que Eso.</p>">
+        <img src="https://i.pinimg.com/1200x/f5/4f/52/f54f52a09b3ed95708ca67e86e0c721e.jpg" alt="Kechizu">
+        <div class="cnt">
+          <h3>Kechizu</h3>
+          <div class="role">Pintura da Morte Nº3</div>
+        </div>
+      </div>
+
+      <!-- Outras especiais -->
+      <div class="card media" data-info="<p>Espírito vingativo ligado a Yuta Okkotsu. Força e malícia extremos.</p>">
+        <img src="https://i.pinimg.com/1200x/9d/b6/10/9db6106cda71ae6d700533f21176c0c9.jpg"
+          alt="Rika Orimoto (Espírito Vingativo)">
+        <div class="cnt">
+          <h3>Rika Orimoto</h3>
+          <div class="role">Especial — Vingativo</div>
+        </div>
+      </div>
+      <div class="card media" data-info="<p>Barata colossal do Jogo do Abate. Colónia e lâmina de quitina.</p>">
+        <img src="https://i.pinimg.com/1200x/30/65/ae/3065ae4ac2f55e6f7f7604c8cbeb83bf.jpg" alt="Kurourushi">
+        <div class="cnt">
+          <h3>Kurourushi</h3>
+          <div class="role">Especial</div>
+        </div>
+      </div>
+
+      <!-- Tipos comuns / variantes notáveis -->
+      <div class="card media" data-info="<p>Portador de Dedo de Sukuna; agressividade e resistência acima do normal.</p>">
+        <img src="https://i.pinimg.com/736x/30/11/31/301131b29f5774975ef1df4a22a22a35.jpg" alt="Finger Bearer">
+        <div class="cnt">
+          <h3>Finger Bearer</h3>
+          <div class="role">Variável (até Especial)</div>
+        </div>
+      </div>
+      <!-- Transformados / pós-morte -->
+      <div class="card media"
+        data-info="<p>Após a morte, renasce como espírito amaldiçoado. Mantém velocidade e agressividade extremas.</p>">
+        <img src="https://i.pinimg.com/736x/0a/bb/2d/0abb2d39642b9ca5fcd6584ffd8edd16.jpg"
+          alt="Naoya (Espírito Amaldiçoado)">
+        <div class="cnt">
+          <h3>Naoya (Espírito)</h3>
+          <div class="role">Especial</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- modal -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Fechar">✕</button>
+      <div class="modal-inner">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <div id="modalRole" class="modal-role"></div>
+        <div id="modalInfo" class="modal-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.9rem;opacity:.8">
+    © 2024 Jujutsu Kaisen Guides • Feito com 💙
+  </footer>
+  <script>
+    (function () {
+      const KEY = "jjk-theme", r = document.documentElement, b = document.getElementById("themeToggle");
+      const apply = m => { r.setAttribute("data-theme", m); b.textContent = m === "dark" ? "☀️" : "🌙"; localStorage.setItem(KEY, m); };
+      apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      b.onclick = () => apply(r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+      const overlay = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalRole = document.getElementById('modalRole');
+      const modalInfo = document.getElementById('modalInfo');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(card) {
+        const img = card.querySelector('img')?.src || '';
+        const title = card.querySelector('h3')?.textContent || '';
+        const role = card.querySelector('.role')?.textContent || '';
+        modalImg.src = img; modalImg.alt = title;
+        modalTitle.textContent = title; modalRole.textContent = role;
+        modalInfo.innerHTML = card.dataset.info || '';
+        overlay.classList.add('active'); overlay.setAttribute('aria-hidden', 'false'); modalClose.focus();
+      }
+      function closeModal() { overlay.classList.remove('active'); overlay.setAttribute('aria-hidden', 'true'); }
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.tabIndex = 0;
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
+      });
+      modalClose.addEventListener('click', closeModal);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
+    })();
+</script>
+  <script src="../assets/site.js" defer></script>
+</body>
+
+</html>

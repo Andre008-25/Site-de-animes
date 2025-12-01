@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chainsaw • Batalhas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #b91c1c;
+            --accent-2: #f97316;
+            --bg: #fef6f2;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: var(--bg);
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--accent), #7f1d1d);
+            color: #fff;
+            padding: 16px;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            background: rgba(255, 255, 255, .13);
+            border: 1px solid rgba(255, 255, 255, .25);
+            padding: 10px 14px;
+            border-radius: 999px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* GRID COM 3 IMAGENS LADO A LADO */
+        .list {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .vcard {
+            cursor: pointer;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        /* 🔥 IMAGENS TODAS DO MESMO TAMANHO */
+        .vcard img {
+            width: 100%;
+            height: 260px;        /* altura fixa */
+            object-fit: cover;    /* corta para ficar uniforme */
+            display: block;
+        }
+
+        .vcard .cnt {
+            padding: 12px;
+        }
+
+        .vcard h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* MODAL VÍDEO */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            background: rgba(0, 0, 0, .7);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        #overlay > div {
+            background: #000;
+            padding: 12px;
+            border-radius: 12px;
+            max-width: 900px;
+            width: 92%;
+        }
+
+        #player iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+        }
+
+        #close {
+            background: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVO — 2 colunas no tablet */
+        @media (max-width: 900px) {
+            .list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* RESPONSIVO — 1 coluna no telemóvel */
+        @media (max-width: 600px) {
+            .list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <h1>Batalhas</h1>
+            <nav>
+                <a href="chainsaw-index.html">Início</a>
+                <a href="chainsaw-personagens.html">Personagens</a>
+                <a href="chainsaw-devils.html">Devils</a>
+                <a href="chainsaw-batalhas.html">Batalhas</a>
+                <a href="chainsaw-agenda.html">Agenda</a>
+                <a href="chainsaw-contacto.html">Contacto</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <h2>Batalhas • Chainsaw Man</h2>
+
+        <div class="list">
+
+            <!-- BATALHA 1 -->
+            <div class="vcard" data-src="https://www.youtube.com/embed/4QYi7tAXkdI?si=TAMDtn4Tep4IGD3P">
+                <img src="https://i.pinimg.com/736x/21/be/90/21be90029e5f0519e6d485fdb243ca3a.jpg">
+                <div class="cnt">
+                    <h3>Denji vs Bat Devil</h3>
+                </div>
+            </div>
+
+            <!-- BATALHA 2 -->
+            <div class="vcard" data-src="https://www.youtube.com/embed/jTfr3KoM6-U?si=oanR1QZswC0Co3td">
+                <img src="https://i.pinimg.com/1200x/99/8f/18/998f18da1fc5bdf129e140f35310089d.jpg">
+                <div class="cnt">
+                    <h3>Denji & Power vs Leech Devil</h3>
+                </div>
+            </div>
+
+            <!-- BATALHA 3 -->
+            <div class="vcard" data-src="https://www.youtube.com/embed/B_Iu3ILCN5Y?si=okvxGwfX1aU0LMTQ">
+                <img src="https://i.pinimg.com/1200x/f6/17/a8/f617a8e4ec0e4908c38e52e2df2744f2.jpg">
+                <div class="cnt">
+                    <h3>Denji vs Katana Man</h3>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div id="overlay">
+        <div>
+            <button id="close">Fechar</button>
+            <div id="player"></div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll(".vcard");
+        const overlay = document.getElementById("overlay");
+        const player = document.getElementById("player");
+        const closeBtn = document.getElementById("close");
+
+        cards.forEach(card => {
+            card.addEventListener("click", () => {
+                const src = card.getAttribute("data-src");
+                player.innerHTML = `<iframe src="${src}&autoplay=1" frameborder="0" allowfullscreen></iframe>`;
+                overlay.style.display = "flex";
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            overlay.style.display = "none";
+            player.innerHTML = "";
+        });
+    </script>
+
+</body>
+</html>

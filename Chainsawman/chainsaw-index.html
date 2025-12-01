@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chainsaw Man • Início</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <style>
+        :root {
+            --bg: #fef6f2;
+            --surface: #ffffff;
+            --text: #171717;
+            --muted: #6b7280;
+            --accent: #dc2626;
+            --accent-2: #f97316;
+            --ring: #ef4444;
+            --shadow: 0 20px 45px rgba(0, 0, 0, .12);
+            --radius: 18px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #050308;
+            --surface: #111827;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #f97316;
+            --accent-2: #fb923c;
+            --ring: #f97316;
+            --shadow: 0 20px 45px rgba(0, 0, 0, .55);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: linear-gradient(120deg, #7f1d1d, #111827 70%);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            color: #fff;
+        }
+
+        .wrap {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 22px 18px
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-content: space-between
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: clamp(22px, 3.2vw, 30px);
+            font-weight: 800;
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .btn,
+        nav a {
+            display: inline-block;
+            text-decoration: none;
+            background: rgba(255, 255, 255, .10);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .25);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: .2s transform, .2s background;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, .22)
+        }
+
+        #themeToggle {
+            cursor: pointer
+        }
+
+        main .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin: 24px 0;
+            border: 1px solid rgba(0, 0, 0, .06)
+        }
+
+        [data-theme="dark"] main .card {
+            border-color: #1f2937
+        }
+
+        h2 {
+            color: var(--accent);
+            margin: 0 0 12px
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px
+        }
+
+        .thumb {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform .3s ease, filter .3s ease;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block
+        }
+
+        .thumb:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1)
+        }
+
+        .thumb .cap {
+            position: absolute;
+            left: 12px;
+            bottom: 10px;
+            color: #fff;
+            font-weight: 800;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, .85)
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 36px 12px
+        }
+
+        header {
+            background: linear-gradient(120deg, #b91c1c, #7f1d1d);
+            color: #fff;
+            padding: 16px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 16px;
+        }
+
+        section {
+            background: #fff;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        footer {
+            padding: 16px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap topbar">
+            <div class="brand">
+                <h1>Chainsaw Man • Guia</h1>
+            </div>
+
+            <nav>
+                <a href="chainsaw-index.html">Início</a>
+                <a href="chainsaw-personagens.html">Personagens</a>
+                <a href="chainsaw-devils.html">Devils</a>
+                <a href="chainsaw-batalhas.html">Batalhas</a>
+                <a href="chainsaw-agenda.html">Agenda</a>
+                <a href="chainsaw-contacto.html">Contacto</a>
+                <button id="themeToggle" class="btn" type="button">🌙 Dark</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <h2>Comece por aqui</h2>
+            <p>Explora <strong>Caçadores</strong>, <strong>Devils</strong>, <strong>Relações</strong>,
+                <strong>Batalhas</strong> e muito mais do mundo de Chainsaw Man.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Em destaque</h2>
+            <div class="gallery">
+                <a class="thumb" href="chainsaw-personagens.html">
+                    <img src="https://i.pinimg.com/1200x/ee/dc/0a/eedc0a89f3d92f04ae7f7b26dca723af.jpg" alt="">
+                    <span class="cap">Personagens</span>
+                </a>
+                <a class="thumb" href="chainsaw-devils.html">
+                    <img src="https://i.pinimg.com/736x/46/68/53/466853e1f5c93c33e7d0e7b66ea214d6.jpg" alt="">
+                    <span class="cap">Devils</span>
+                
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2025 Chainsaw Man – Guia de Personagens.</footer>
+
+    <script>
+        (function () {
+            const KEY = "csm-theme", root = document.documentElement, btn = document.getElementById("themeToggle");
+            const apply = m => { root.setAttribute("data-theme", m); btn.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark"; localStorage.setItem(KEY, m); };
+            apply(localStorage.getItem(KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+            btn.onclick = () => apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        })();
+    </script>
+    <script src="../assets/site.js" defer></script>
+</body>
+
+</html>
